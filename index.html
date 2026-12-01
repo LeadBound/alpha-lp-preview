@@ -221,12 +221,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wr
 .series.mini .chips span.on { background: var(--gold); color: var(--night); border-color: var(--gold); }
 .series.mini .chips span.on::after { content: " · הרצאת ההיכרות"; font-weight: 400; }
 /* Yair, more than the one lecture (Alpha 1.12) */
-.duo .inset img { object-position: 50% 20%; }
-.ystrip { display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 12px; height: 320px; margin-top: 64px; }
-.ystrip figure { margin: 0; overflow: hidden; border-radius: 16px; }
-.ystrip img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
-@media (max-width: 760px) { .ystrip { grid-template-columns: 1fr 1fr; height: auto; margin-top: 44px; } .ystrip figure { aspect-ratio: 4 / 5; } .ystrip figure:first-child { grid-column: span 2; aspect-ratio: 16 / 10; } }
-</style>
+.duo .inset img { object-position: 50% 30%; }
+@media (max-width: 760px) { </style>
 </head>
 <body>
 
@@ -287,7 +283,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wr
   <div class="wrap grid">
     <figure class="duo">
       <img class="main" src="assets/yair-talk.jpg" alt="יאיר קוליק">
-      <figure class="inset"><img src="assets/yair-studio-1.jpg" alt="יאיר קוליק באולפן" loading="lazy"></figure>
+      <figure class="inset"><img src="assets/yair-studio-inset.jpg" alt="יאיר קוליק באולפן" loading="lazy"></figure>
     </figure>
     <div class="txt">
       <span class="eyebrow">המרצה</span>
@@ -295,13 +291,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wr
       <p>יאיר מלווה משקיעים בתהליכי תכנון כלכלי ובניית אסטרטגיות השקעה. מתוך הניסיון שלו, הוא מאמין שהשקעה נכונה לא מתחילה בבחירת עסקה, אלא בהבנת המטרות, האפשרויות והצרכים של כל אדם.</p>
       <p>את הגישה הזאת הוא מביא גם להרצאות: ידע פיננסי בגובה העיניים, דוגמאות מהחיים, וכלים שעוזרים להבין את עולם ההשקעות לפני שמקבלים החלטות משמעותיות.</p>
       <blockquote>בלי הבטחות להתעשרות מהירה. בלי קיצורי דרך. עם הרבה ידע מעשי וחשיבה לטווח ארוך.</blockquote>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="ystrip">
-      <figure><img src="assets/yair-studio-2.jpg" alt="יאיר קוליק מסביר באולפן" loading="lazy"></figure>
-      <figure><img src="assets/yair-roof.jpg" alt="יאיר קוליק" loading="lazy"></figure>
-      <figure><img src="assets/yair-street.jpg" alt="יאיר קוליק" loading="lazy"></figure>
     </div>
   </div>
 </section>
