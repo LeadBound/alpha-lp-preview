@@ -1,0 +1,52 @@
+/* Questionnaire, themed by each option through these variables:
+   --q-card, --q-ink, --q-muted, --q-line, --q-accent, --q-accent-ink, --q-soft, --q-display, --q-text */
+.lbq [hidden] { display: none !important; }
+.lbq { display: grid; grid-template-columns: 1fr 230px; gap: 22px; background: var(--q-card); color: var(--q-ink); border-radius: 20px; padding: 24px; font-family: var(--q-text); text-align: right; }
+.lbq-body { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.lbq-head { display: grid; gap: 8px; }
+.lbq-count { font-size: 13px; font-weight: 600; color: var(--q-muted); letter-spacing: .02em; }
+.lbq-bar { display: block; height: 4px; border-radius: 2px; background: var(--q-line); overflow: hidden; }
+.lbq-bar i { display: block; height: 100%; width: 0; background: var(--q-accent); border-radius: 2px; transition: width .35s ease; margin-inline-start: 0; }
+.lbq-q { font: 700 22px/1.3 var(--q-display); margin: 0; outline: none; }
+.lbq-step { display: grid; gap: 14px; }
+.lbq-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lbq-opt { font: 600 16px/1.3 var(--q-text); text-align: right; color: var(--q-ink); background: transparent; border: 1.5px solid var(--q-line); border-radius: 12px; padding: 15px 16px; cursor: pointer; transition: border-color .15s ease, background .15s ease, transform .15s ease; min-height: 54px; }
+.lbq-opt:hover { border-color: var(--q-accent); transform: translateY(-1px); }
+.lbq-opt[aria-pressed="true"] { background: var(--q-soft); border-color: var(--q-accent); }
+.lbq-opt:focus-visible, .lbq-send:focus-visible, .lbq-back:focus-visible { outline: 3px solid var(--q-accent); outline-offset: 2px; }
+.lbq-back { justify-self: start; font: 500 14px var(--q-text); color: var(--q-muted); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.lbq-field { display: grid; gap: 5px; font-size: 14px; font-weight: 500; color: var(--q-muted); }
+.lbq-field input { font: 500 17px var(--q-text); padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--q-line); background: transparent; color: var(--q-ink); text-align: right; }
+.lbq-field input[dir="ltr"] { text-align: left; }
+.lbq-field input:focus { outline: 0; border-color: var(--q-accent); }
+.lbq-err { margin: 0; font-size: 14px; color: #d4574e; }
+.lbq-send { font: 700 17px var(--q-text); background: var(--q-accent); color: var(--q-accent-ink); border: 0; border-radius: 999px; padding: 16px 22px; cursor: pointer; }
+.lbq-fine { margin: 0; font-size: 13px; color: var(--q-muted); }
+.lbq-done { display: grid; gap: 8px; padding-block: 18px; }
+.lbq-done p:not(.lbq-q) { margin: 0; color: var(--q-muted); }
+
+.lbq-ticket { align-self: start; border: 1.5px solid var(--q-line); border-radius: 14px; overflow: hidden; }
+.lbq-tk-top { padding: 14px 16px; display: grid; gap: 2px; background: var(--q-soft); }
+.lbq-tk-top span { font-size: 12px; color: var(--q-muted); font-weight: 600; }
+.lbq-tk-top b { font: 700 17px/1.25 var(--q-display); }
+.lbq-tk-perf { border-top: 2px dashed var(--q-line); }
+.lbq-tk-rows { margin: 0; padding: 8px 16px 12px; display: grid; }
+.lbq-tk-row { display: flex; justify-content: space-between; gap: 10px; padding-block: 7px; border-bottom: 1px solid var(--q-line); font-size: 14px; }
+.lbq-tk-row:last-child { border-bottom: 0; }
+.lbq-tk-row dt { color: var(--q-muted); }
+.lbq-tk-row dd { margin: 0; font-weight: 700; color: var(--q-muted); transition: color .25s ease; }
+.lbq-tk-row.is-set dd { color: var(--q-ink); }
+.lbq.is-done .lbq-ticket { border-color: var(--q-accent); }
+
+@media (max-width: 720px) {
+  .lbq { grid-template-columns: 1fr; padding: 20px; }
+  .lbq-ticket { order: -1; }
+  .lbq-tk-rows { grid-template-columns: 1fr 1fr; column-gap: 14px; }
+  .lbq-tk-row:nth-last-child(2) { border-bottom: 0; }
+}
+@media (max-width: 380px) { .lbq-opts { grid-template-columns: 1fr; } }
+
+/* draft notes: hidden unless ?notes */
+.note { display: none; }
+.show-notes .note { display: inline-flex; gap: 6px; align-items: center; font: 600 12.5px/1.4 "Heebo", sans-serif; color: #b4530b; background: #fff1e3; border: 1px dashed #b4530b; border-radius: 8px; padding: 4px 10px; margin-top: 10px; text-align: right; }
+@media (prefers-reduced-motion: reduce) { .lbq-bar i, .lbq-opt, .lbq-tk-row dd { transition: none; } }

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>אלפא קפיטל · שלוש אפשרויות לדף ההרצאה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;500;600;700&display=swap">
+<style>
+:root { --navy: #1d3b5d; --gold: #c9a24a; --gold-ink: #74581c; --paper: #f8f4ea; --ink: #18222e; --muted: #5d6877; --line: #e6dcc3; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 "Heebo", system-ui, sans-serif; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 48px max(20px, env(safe-area-inset-left, 0px)) 64px; }
+header { display: flex; gap: 18px; align-items: center; margin-bottom: 10px; }
+header img { height: 52px; mix-blend-mode: multiply; }
+h1 { font: 900 clamp(28px, 3.6vw, 42px)/1.2 "Frank Ruhl Libre", serif; color: var(--navy); margin: 18px 0 8px; }
+.sub { color: var(--muted); max-width: 70ch; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 36px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+.shots { position: relative; aspect-ratio: 16 / 11; background: #e9e3d4; overflow: hidden; }
+.shots .d { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.shots .m { position: absolute; bottom: 12px; left: 12px; width: 26%; border-radius: 12px; border: 4px solid #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25); aspect-ratio: 9 / 18; object-fit: cover; object-position: top; }
+.body { padding: 20px 22px 22px; display: grid; gap: 10px; align-content: start; }
+.tag { font: 700 13px "Heebo", sans-serif; color: var(--gold-ink); letter-spacing: .05em; }
+.body h2 { font: 700 24px/1.25 "Frank Ruhl Libre", serif; color: var(--navy); margin: 0; }
+.body p { margin: 0; color: var(--muted); }
+.body ul { margin: 4px 0 0; padding: 0 18px 0 0; color: var(--ink); display: grid; gap: 4px; font-size: 15px; }
+.open { margin-top: 10px; display: inline-flex; justify-content: center; font: 700 15px "Heebo", sans-serif; background: var(--navy); color: #fff; text-decoration: none; padding: 13px 18px; border-radius: 999px; }
+.open:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.foot { margin-top: 34px; color: var(--muted); font-size: 14.5px; }
+@media (max-width: 980px) { .grid { grid-template-columns: 1fr; max-width: 560px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="assets/logo-crop.png" alt="אלפא קפיטל"></header>
+  <h1>שלוש אפשרויות לדף ההרצאה</h1>
+  <p class="sub">שלושתן בנויות על ההרצאה האמיתית של יאיר: הצילומים, הקטע עם הסאונד, ושאלון של שלוש שאלות שבסופו יאיר חוזר לתאם. כדאי לפתוח כל אחת גם בטלפון.</p>
+  <div class="grid">
+    <article class="card">
+      <div class="shots"><img class="d" src="assets/cmp-a-desk.jpg" alt="אפשרות א במחשב"><img class="m" src="assets/cmp-a-mob.jpg" alt="אפשרות א בטלפון"></div>
+      <div class="body">
+        <span class="tag">אפשרות א</span>
+        <h2>ערב</h2>
+        <p>כהה וקולנועי. החדר האמיתי זז ברקע, והשאלון יושב ישר על המסך הראשון.</p>
+        <ul><li>הכי יוקרתי מבין השלושה</li><li>אפשר לקבוע בלי לגלול בכלל</li></ul>
+        <a class="open" href="a/">פתיחה במסך מלא</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="shots"><img class="d" src="assets/cmp-b-desk.jpg" alt="אפשרות ב במחשב"><img class="m" src="assets/cmp-b-mob.jpg" alt="אפשרות ב בטלפון"></div>
+      <div class="body">
+        <span class="tag">אפשרות ב</span>
+        <h2>הכרטיס</h2>
+        <p>בהיר ועריכתי, בצבעי המותג. הקטע מההרצאה עומד ליד ההבטחה, והשאלון בונה את כרטיס ההרצאה תוך כדי.</p>
+        <ul><li>הכי קרוב למה שכבר ראיתם</li><li>הכי ברור במבט ראשון</li></ul>
+        <a class="open" href="b/">פתיחה במסך מלא</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="shots"><img class="d" src="assets/cmp-c-desk.jpg" alt="אפשרות ג במחשב"><img class="m" src="assets/cmp-c-mob.jpg" alt="אפשרות ג בטלפון"></div>
+      <div class="body">
+        <span class="tag">אפשרות ג</span>
+        <h2>השעה</h2>
+        <p>חוויית גלילה. מתחילים קרוב על יאיר, ובגלילה המצלמה מתרחקת לכל החדר בזמן שההבטחה נבנית שורה אחרי שורה.</p>
+        <ul><li>הכי מרשים, הכי "חוויה"</li><li>דורש גלילה עד הכותרת</li></ul>
+        <a class="open" href="c/">פתיחה במסך מלא</a>
+      </div>
+    </article>
+  </div>
+  <p class="foot">טיוטה להצגה, הוכנה על ידי LeadBound. השאלון בשלב הזה הוא הדגמה ולא שולח פרטים.</p>
+</div>
+</body>
+</html>
