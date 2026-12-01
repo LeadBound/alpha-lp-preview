@@ -151,6 +151,81 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px
 footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
 @media (max-width: 560px) { section { padding-block: 70px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .strip img { transition: none; } }
+
+/* v3.1: closing questionnaire, mobile sticky button, empty ticket hidden on phones */
+.close.cq { text-align: start; }
+.close.cq .wrap { display: grid; grid-template-columns: 1fr minmax(360px, 460px); gap: 56px; align-items: center; }
+.close.cq .quizcard { text-align: start; }
+.close.cq .quizcard h2 { font-size: 24px; }
+.stick { display: none; }
+@media (max-width: 960px) { .close.cq .wrap { grid-template-columns: 1fr; gap: 28px; } }
+@media (max-width: 760px) {
+  .lbq .lbq-ticket:not(:has(.is-set)) { display: none; }
+  .hero { padding-top: 96px; }
+  .stick { display: flex; position: fixed; z-index: 50; inset-inline: 16px; bottom: max(14px, env(safe-area-inset-bottom)); justify-content: space-between; align-items: center; gap: 12px; padding: 15px 22px; border-radius: 999px; background: var(--gold); color: var(--night); font: 700 17px/1 var(--text); text-decoration: none; box-shadow: 0 14px 34px rgba(0,0,0,.45); transform: translateY(140%); transition: transform .3s ease; }
+  .stick small { font: 500 13.5px var(--text); opacity: .8; }
+  .stick.on { transform: none; }
+  footer { padding-bottom: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { .stick { transition: none; } }
+
+/* v3 blocks */
+.midcta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
+.midcta span { color: var(--muted); font-size: 15px; }
+.obj { background: linear-gradient(180deg, var(--night), var(--navy)); }
+.objs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.objs article { border: 1px solid var(--line); border-top: 2px solid var(--gold); border-radius: 18px; padding: 28px; background: rgba(255,255,255,.03); display: grid; gap: 12px; align-content: start; }
+.objs b { font: 700 25px/1.25 var(--display); color: var(--ink); }
+.objs p { color: var(--muted); }
+@media (max-width: 860px) { .objs { grid-template-columns: 1fr; } }
+.steps { background: var(--navy); }
+.stp { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr 1.35fr 1fr; gap: 14px; align-items: stretch; }
+.stp li { border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: grid; gap: 10px; align-content: start; background: rgba(12,26,43,.5); position: relative; overflow: hidden; }
+.stp li span { font: 700 20px var(--display); color: var(--gold); }
+.stp h3 { font-size: 21px; }
+.stp p { color: var(--muted); font-size: 16px; }
+.stp li.photo { padding-top: 0; }
+.stp li.photo img { margin-inline: -24px; width: calc(100% + 48px); max-width: none; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; }
+@media (max-width: 960px) { .stp { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .stp { grid-template-columns: 1fr; } }
+.hour { background: linear-gradient(180deg, var(--night), var(--navy) 40%, var(--night)); }
+.hr-intro { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: end; margin: 0 auto 72px; max-width: 1020px; }
+.hr-intro .reel { width: 360px; }
+.hr-cap { display: grid; gap: 8px; max-width: 40ch; }
+.hr-cap b { font: 700 28px/1.3 var(--display); }
+.hr-cap p { color: var(--muted); }
+.hr-line { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 56px; max-width: 1020px; }
+.hr-line > li { display: grid; grid-template-columns: 340px 1fr; gap: 48px; align-items: center; }
+.hr-line > li:nth-child(even) { grid-template-columns: 1fr 340px; }
+.hr-line > li:nth-child(even) figure { order: 2; }
+.hr-line figure { margin: 0; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 5; }
+.hr-line > li.wide { grid-template-columns: 1.4fr 1fr; }
+.hr-line > li.wide figure { aspect-ratio: 16 / 10; }
+.hr-line img { width: 100%; height: 100%; object-fit: cover; }
+.hr-line .t { display: inline-block; font: 600 13px var(--text); letter-spacing: .14em; color: var(--night); background: var(--gold); padding: 5px 12px; border-radius: 999px; margin-bottom: 16px; }
+.hr-line p { color: #cdd7e3; font-size: 18px; max-width: 46ch; }
+.hr-line .hq { font: 700 clamp(26px, 3vw, 38px)/1.3 var(--display); color: var(--ink); margin-bottom: 12px; }
+.hr-line .hq em { font-style: normal; color: var(--gold); }
+.hr-line .takeaways { margin-top: 0; }
+@media (max-width: 860px) {
+  .hr-intro { grid-template-columns: 1fr; gap: 20px; }
+  .hr-intro .reel { width: 100%; }
+  .hr-line > li, .hr-line > li:nth-child(even), .hr-line > li.wide { grid-template-columns: 1fr; gap: 20px; }
+  .hr-line > li:nth-child(even) figure { order: 0; }
+  .hr-line figure { aspect-ratio: 4 / 3; }
+  .hr-line > li:not(.wide) figure { aspect-ratio: 4 / 4; }
+  .hr-line img { object-position: 50% 30%; }
+}
+.series.mini .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.series.mini .chips span { border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; font: 500 16px var(--text); color: var(--ink); }
+.series.mini .chips span.on { background: var(--gold); color: var(--night); border-color: var(--gold); }
+.series.mini .chips span.on::after { content: " · הרצאת ההיכרות"; font-weight: 400; }
+/* Yair, more than the one lecture (Alpha 1.12) */
+.duo .inset img { object-position: 50% 20%; }
+.ystrip { display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 12px; height: 320px; margin-top: 64px; }
+.ystrip figure { margin: 0; overflow: hidden; border-radius: 16px; }
+.ystrip img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+@media (max-width: 760px) { .ystrip { grid-template-columns: 1fr 1fr; height: auto; margin-top: 44px; } .ystrip figure { aspect-ratio: 4 / 5; } .ystrip figure:first-child { grid-column: span 2; aspect-ratio: 16 / 10; } }
 </style>
 </head>
 <body>
@@ -203,33 +278,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wr
         <li><span>04</span>עקרונות לתיק שמתאים למצב של כל אחד</li>
         <li><span>05</span>קישור עם כל הכלים, לשימוש אחרי ההרצאה</li>
       </ul>
-    </div>
-  </div>
-</section>
-
-<section class="strip" aria-label="תמונות מההרצאה">
-  <div class="wrap">
-    <div class="row">
-      <figure><img src="assets/room-1443.jpg" alt="החדר בזמן ההרצאה" loading="lazy"></figure>
-      <figure><img src="assets/talk-5345.jpg" alt="יאיר מרצה מול העובדים" loading="lazy"></figure>
-      <figure><img src="assets/room-1447.jpg" alt="העובדים מקשיבים" loading="lazy"></figure>
-    </div>
-    <span class="note">לאישור: הלוגו של החברה המארחת רואים בתמונות. צריך את האישור שלהם לדף ציבורי</span>
-  </div>
-</section>
-
-<section class="value">
-  <div class="wrap grid">
-    <div>
-      <span class="eyebrow">הערך לעובדים</span>
-      <h2>הרבה מעבר לעוד הרצאת העשרה.</h2>
-      <p class="intro">העובדים שלכם משקיעים שנים בפיתוח הקריירה ובהגדלת ההכנסה. אבל כמה מהם באמת יודעים מה לעשות עם הכסף שהם מרוויחים? בין משכנתאות, חסכונות, שוק ההון והזדמנויות נדל״ן, קל ללכת לאיבוד. יאיר מגיע אליכם כדי לעשות סדר.</p>
-    </div>
-    <div class="vals">
-      <div><b>01</b><h3>ידע שאפשר לקחת הביתה</h3><p>כלים מעשיים להבנת עולם ההשקעות ולקבלת החלטות כלכליות מושכלות.</p></div>
-      <div><b>02</b><h3>השקעות בשפה פשוטה</h3><p>בלי מושגים מסובכים, בלי הבטחות להתעשרות מהירה ובלי צורך בידע מוקדם.</p></div>
-      <div><b>03</b><h3>חשיבה לפני השקעה</h3><p>איך בוחנים הזדמנויות, מזהים סיכונים ומתאימים החלטות למטרות.</p></div>
-      <div><b>04</b><h3>שיחה בגובה העיניים</h3><p>הרצאה אינטראקטיבית עם דוגמאות מהחיים וזמן לשאלות של העובדים.</p></div>
+      <div class="midcta"><a class="btn btn-gold" href="#ask" data-to-quiz>לתאם הרצאה</a><span>שלוש שאלות בלחיצה</span></div>
     </div>
   </div>
 </section>
@@ -238,7 +287,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wr
   <div class="wrap grid">
     <figure class="duo">
       <img class="main" src="assets/yair-talk.jpg" alt="יאיר קוליק">
-      <figure class="inset"><img src="assets/yair-stage.jpg" alt="יאיר מרצה מול עובדים" loading="lazy"><figcaption>בהרצאה, נובמבר 2026</figcaption></figure>
+      <figure class="inset"><img src="assets/yair-studio-1.jpg" alt="יאיר קוליק באולפן" loading="lazy"></figure>
     </figure>
     <div class="txt">
       <span class="eyebrow">המרצה</span>
@@ -248,20 +297,12 @@ footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wr
       <blockquote>בלי הבטחות להתעשרות מהירה. בלי קיצורי דרך. עם הרבה ידע מעשי וחשיבה לטווח ארוך.</blockquote>
     </div>
   </div>
-</section>
-
-<section class="series">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">הסדרה</span><h2>מתחילים בהרצאת היכרות, וממשיכים רק אם מתאים.</h2></div>
-    <ol class="srows">
-      <li class="first"><span>01</span><div><h3>מחיסכון לביטחון כלכלי</h3><p>איך הופכים הכנסה, חסכונות ונכסים קיימים לתוכנית שמקדמת אותנו ליעדים שלנו.</p></div><em>הרצאת ההיכרות</em></li>
-      <li><span>02</span><div><h3>הפנסיה שלכם היא חלק מתיק ההשקעות</h3><p>קרנות פנסיה, קופות גמל וקרנות השתלמות, ותכנון לקראת פרישה.</p></div></li>
-      <li><span>03</span><div><h3>מינוף חכם</h3><p>איך משלבים מינוף בתיק ההשקעות תוך ניהול הסיכונים.</p></div></li>
-      <li><span>04</span><div><h3>נדל״ן בישראל</h3><p>איך בוחרים את ההשקעה הנכונה, ומה בודקים לפני עסקה.</p></div></li>
-      <li><span>05</span><div><h3>השקעה בקרקעות</h3><p>להבין את הפוטנציאל ואת הסיכונים לפני שמשקיעים.</p></div></li>
-      <li><span>06</span><div><h3>השקעות מעבר לים</h3><p>מתי נכון להסתכל מעבר לישראל, ומה זה אומר על התיק.</p></div></li>
-    </ol>
-    <p class="series-foot">אין חבילות. אחרי כל מפגש מחליטים אם להמשיך למפגש הבא.</p>
+    <div class="ystrip">
+      <figure><img src="assets/yair-studio-2.jpg" alt="יאיר קוליק מסביר באולפן" loading="lazy"></figure>
+      <figure><img src="assets/yair-roof.jpg" alt="יאיר קוליק" loading="lazy"></figure>
+      <figure><img src="assets/yair-street.jpg" alt="יאיר קוליק" loading="lazy"></figure>
+    </div>
   </div>
 </section>
 
@@ -269,21 +310,24 @@ footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wr
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">שאלות נפוצות</span><h2>מה ששואלים לפני שקובעים</h2></div>
     <div class="faq">
-      <details><summary>חייבים להמשיך לכל הסדרה?</summary><p class="a">לא. אין חבילות. אחרי כל הרצאה אתם מחליטים אם להמשיך לעוד אחת.</p></details>
       <details><summary>האם ההרצאות כוללות מכירת השקעות?</summary><p class="a">לא. ההרצאות מתמקדות בהעשרה פיננסית ובהקניית ידע. אין בהן מכירת עסקאות, המלצה לרכוש מוצר פיננסי מסוים או ייעוץ השקעות אישי.</p></details>
       <details><summary>העובדים צריכים ידע קודם בהשקעות?</summary><p class="a">ממש לא. ההרצאות מתאימות גם לעובדים בלי רקע פיננסי. המושגים מוסברים בגובה העיניים, עם דוגמאות שכולם מתחברים אליהן.</p></details>
-      <details><summary>אפשר להתאים את ההרצאה לקהל שלנו?</summary><p class="a">בהחלט. לפני ההרצאה יאיר מבין מי העובדים, אילו נושאים מעניינים אותם ומה רמת הידע שלהם, ומתאים את ההרצאה.</p></details>
-      <details><summary>הזמן של העובדים יקר. כמה זה לוקח?</summary><p class="a">כשעה, כולל שאלות. רוב החברות משלבות את זה בזמן שכבר קיים, כמו ארוחת צהריים, האפי האוור או פורום מנהלים.</p></details>
-      <details><summary>איך מתחילים?</summary><p class="a">עונים על שלוש שאלות קצרות בראש העמוד ומשאירים מספר. יאיר חוזר אליכם לתאם.</p></details>
+      <details><summary>כבר הייתה אצלנו הרצאה על כסף. מה שונה כאן?</summary><p class="a">ההרצאה נבנית לקהל שלכם, ונגמרת בחמישה כלים פרקטיים שכל עובד לוקח איתו, עם קישור לכל הכלים אחרי ההרצאה.</p></details>
+      <details><summary>איך מתחילים?</summary><p class="a">עונים על שלוש שאלות קצרות, בראש העמוד או בסופו, ומשאירים מספר. יאיר חוזר אליכם לתאם.</p></details>
     </div>
   </div>
 </section>
 
-<section class="close">
+<section class="close cq">
   <div class="wrap">
-    <h2>תנו לעובדים שלכם <span class="pk">ידע ששווה לקחת הביתה.</span></h2>
-    <p class="close-sub">שלוש שאלות קצרות, ויאיר חוזר אליכם לתאם.</p>
-    <a class="btn btn-gold" href="#ask" data-to-quiz>לתאם הרצאה</a>
+    <div class="cq-txt">
+      <h2>תנו לעובדים שלכם <span class="pk">ידע ששווה לקחת הביתה.</span></h2>
+      <p class="close-sub">שלוש שאלות בלחיצה, משאירים מספר, ויאיר חוזר אליכם לתאם.</p>
+    </div>
+    <div class="quizcard" id="ask2">
+      <h2>בואו נתאים לכם הרצאה</h2>
+      <div data-quiz="bottom"></div>
+    </div>
   </div>
 </section>
 </main>
@@ -295,6 +339,20 @@ footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wr
   if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   v.src = matchMedia('(max-width: 760px)').matches ? v.dataset.tall : v.dataset.wide;
   v.play && v.play().catch(function () {});
+})();
+</script>
+<a class="stick" href="#ask" data-to-quiz aria-hidden="true" tabindex="-1">לתאם הרצאה<small>שלוש שאלות בלחיצה</small></a>
+<script>
+(function () {
+  var bar = document.querySelector('.stick'), hero = document.querySelector('.hero');
+  if (!bar || !hero || !('IntersectionObserver' in window)) return;
+  var vis = new Map();
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { vis.set(e.target, e.isIntersecting); });
+    var any = false; vis.forEach(function (v) { if (v) any = true; });
+    bar.classList.toggle('on', !any);
+  }, { threshold: 0.15 });
+  io.observe(hero); document.querySelectorAll('.quizcard').forEach(function (q) { io.observe(q); });
 })();
 </script>
 <script src="js/quiz.js"></script>
