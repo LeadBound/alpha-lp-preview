@@ -152,6 +152,23 @@ footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wr
 @media (max-width: 560px) { section { padding-block: 70px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .strip img { transition: none; } }
 
+/* v3.1: closing questionnaire, mobile sticky button, empty ticket hidden on phones */
+.close.cq { text-align: start; }
+.close.cq .wrap { display: grid; grid-template-columns: 1fr minmax(360px, 460px); gap: 56px; align-items: center; }
+.close.cq .quizcard { text-align: start; }
+.close.cq .quizcard h2 { font-size: 24px; }
+.stick { display: none; }
+@media (max-width: 960px) { .close.cq .wrap { grid-template-columns: 1fr; gap: 28px; } }
+@media (max-width: 760px) {
+  .lbq .lbq-ticket:not(:has(.is-set)) { display: none; }
+  .hero { padding-top: 96px; }
+  .stick { display: flex; position: fixed; z-index: 50; inset-inline: 16px; bottom: max(14px, env(safe-area-inset-bottom)); justify-content: space-between; align-items: center; gap: 12px; padding: 15px 22px; border-radius: 999px; background: var(--gold); color: var(--night); font: 700 17px/1 var(--text); text-decoration: none; box-shadow: 0 14px 34px rgba(0,0,0,.45); transform: translateY(140%); transition: transform .3s ease; }
+  .stick small { font: 500 13.5px var(--text); opacity: .8; }
+  .stick.on { transform: none; }
+  footer { padding-bottom: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { .stick { transition: none; } }
+
 /* v3 blocks */
 .midcta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
 .midcta span { color: var(--muted); font-size: 15px; }
@@ -302,11 +319,16 @@ footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wr
   </div>
 </section>
 
-<section class="close">
+<section class="close cq">
   <div class="wrap">
-    <h2>תנו לעובדים שלכם <span class="pk">ידע ששווה לקחת הביתה.</span></h2>
-    <p class="close-sub">שלוש שאלות קצרות, ויאיר חוזר אליכם לתאם.</p>
-    <a class="btn btn-gold" href="#ask" data-to-quiz>לתאם הרצאה</a>
+    <div class="cq-txt">
+      <h2>תנו לעובדים שלכם <span class="pk">ידע ששווה לקחת הביתה.</span></h2>
+      <p class="close-sub">שלוש שאלות בלחיצה, משאירים מספר, ויאיר חוזר אליכם לתאם.</p>
+    </div>
+    <div class="quizcard" id="ask2">
+      <h2>בואו נתאים לכם הרצאה</h2>
+      <div data-quiz="bottom"></div>
+    </div>
   </div>
 </section>
 </main>
@@ -318,6 +340,20 @@ footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wr
   if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   v.src = matchMedia('(max-width: 760px)').matches ? v.dataset.tall : v.dataset.wide;
   v.play && v.play().catch(function () {});
+})();
+</script>
+<a class="stick" href="#ask" data-to-quiz aria-hidden="true" tabindex="-1">לתאם הרצאה<small>שלוש שאלות בלחיצה</small></a>
+<script>
+(function () {
+  var bar = document.querySelector('.stick'), hero = document.querySelector('.hero');
+  if (!bar || !hero || !('IntersectionObserver' in window)) return;
+  var vis = new Map();
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { vis.set(e.target, e.isIntersecting); });
+    var any = false; vis.forEach(function (v) { if (v) any = true; });
+    bar.classList.toggle('on', !any);
+  }, { threshold: 0.15 });
+  io.observe(hero); document.querySelectorAll('.quizcard').forEach(function (q) { io.observe(q); });
 })();
 </script>
 <script src="../../js/quiz.js"></script>

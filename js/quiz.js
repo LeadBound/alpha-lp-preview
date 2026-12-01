@@ -17,6 +17,8 @@
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
   function build(root) {
+    var where = root.getAttribute('data-quiz') || 'top';
+    var emit = function (n, d) { d = d || {}; d.where = where; document.dispatchEvent(new CustomEvent('lbq', { detail: { name: n, data: d } })); };
     var answers = {}, said = {}, at = 0, started = false;
     var total = QUESTIONS.length + 1;
     root.classList.add('lbq');
@@ -110,10 +112,12 @@
 
   document.querySelectorAll('[data-quiz]').forEach(build);
 
-  /* any [data-to-quiz] link scrolls to the first questionnaire */
+  /* any [data-to-quiz] link scrolls to the nearest questionnaire */
   document.querySelectorAll('[data-to-quiz]').forEach(function (a) {
     a.addEventListener('click', function (e) {
-      var q = document.querySelector('[data-quiz]'); if (!q) return;
+      var q = null, best = Infinity;
+      document.querySelectorAll('[data-quiz]').forEach(function (x) { var d = Math.abs(x.getBoundingClientRect().top); if (d < best) { best = d; q = x; } });
+      if (!q) return;
       e.preventDefault(); q.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
     });
   });
