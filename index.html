@@ -2,659 +2,301 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>הרצאת היכרות לעובדים | יאיר קוליק | אלפא קפיטל</title>
+<title>הרצאת העשרה פיננסית לעובדים | יאיר קוליק | אלפא קפיטל</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="js/quiz.css">
 <style>
-/* Alpha Capital brand: navy + gold on paper, Frank Ruhl for display, Heebo for text.
-   Page grammar: promise → proof → the lecture → the honest answer → booking. One moment: the lecture ticket whose date line cycles real slots. */
+/* Option A · "ערב": the lecture room at night. Deep navy, gold type, the real room moving behind the promise.
+   Grammar: full-bleed footage → the questionnaire on it → the reel at full height → the honest answer → Yair. */
 :root {
-  --navy: #1d3b5d;
-  --navy-deep: #142c47;
-  --navy-2: #31577f;
-  --gold: #c9a24a;
-  --gold-soft: #f3e7c6;
-  --gold-ink: #74581c;
-  --paper: #f8f4ea;
-  --white: #ffffff;
-  --ink: #18222e;
-  --muted: #5d6877;
-  --line: #e6dcc3;
-  --ok: #1f7a4a;
-  --note: #b4530b;
+  --night: #0c1a2b; --navy: #16304d; --navy-2: #24466b;
+  --gold: #d2ab55; --gold-2: #e8cf8f; --gold-ink: #74581c;
+  --paper: #f6f1e5; --ink: #eef2f7; --muted: #a7b5c6; --line: rgba(255,255,255,.14); --ok: #7fd1a3;
   --display: "Frank Ruhl Libre", "Times New Roman", serif;
-  --text: "Heebo", "Assistant", system-ui, -apple-system, sans-serif;
-  --r: 14px;
+  --text: "Heebo", system-ui, -apple-system, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--text); font-size: 17px; line-height: 1.65; }
-img { max-width: 100%; display: block; }
-a { color: inherit; }
-h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.2; text-wrap: balance; }
+body { margin: 0; background: var(--night); color: var(--ink); font: 300 17px/1.7 var(--text); }
+img, video { max-width: 100%; display: block; }
+h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.15; text-wrap: balance; font-weight: 700; }
 p { margin: 0; }
-.wrap { max-width: 1160px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)); }
-.eyebrow { font-size: 13.5px; font-weight: 600; letter-spacing: .04em; color: var(--gold-ink); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 600 16px/1 var(--text); padding: 16px 26px; border-radius: 999px; text-decoration: none; cursor: pointer; border: 0; transition: transform .15s ease, background .15s ease; }
-.btn:hover { transform: translateY(-1px); }
-.btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-.btn-gold { background: var(--gold); color: var(--navy-deep); }
-.btn-gold:hover { background: #d8b35c; }
-.btn-ghost { background: transparent; color: var(--white); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.45); }
-.btn-navy { background: var(--navy); color: var(--white); }
-.btn-navy:hover { background: var(--navy-2); }
-section { padding-block: 88px; }
-.sec-head { display: grid; gap: 12px; max-width: 680px; margin-bottom: 40px; }
-.sec-head h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 700; color: var(--navy); }
+b, strong { font-weight: 600; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)); }
+.eyebrow { font: 600 13px/1.4 var(--text); letter-spacing: .14em; color: var(--gold); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 600 16px/1 var(--text); padding: 16px 28px; border-radius: 999px; text-decoration: none; cursor: pointer; border: 0; }
+.btn:focus-visible { outline: 3px solid var(--gold-2); outline-offset: 3px; }
+.btn-gold { background: var(--gold); color: var(--night); }
+.btn-line { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+section { padding-block: 100px; }
+.sec-head { display: grid; gap: 14px; max-width: 720px; margin-bottom: 44px; }
+.sec-head h2 { font-size: clamp(32px, 4.4vw, 52px); }
 .sec-head p { color: var(--muted); font-size: 18px; }
+.rule { width: 56px; height: 2px; background: var(--gold); }
 
-/* draft notes: what still waits for Alpha */
-.draftbar { display: none; background: var(--navy-deep); color: #e9edf2; font-size: 13.5px; }
-body.show-notes .draftbar { display: block; }
-.draft-only { display: none !important; }
-body.show-notes .draft-only { display: revert !important; }
-body.show-notes .sidecard.draft-only, body.show-notes .refs.draft-only { display: grid !important; }
-.draftbar .wrap { display: flex; gap: 14px; align-items: center; justify-content: space-between; padding-block: 8px; flex-wrap: wrap; }
-.draftbar button { font: 600 13px var(--text); background: var(--gold); color: var(--navy-deep); border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
-.note { display: none; }
-body.show-notes .note { display: inline-flex; align-items: center; gap: 6px; font: 600 12.5px/1.4 var(--text); color: var(--note); background: #fff1e3; border: 1px dashed var(--note); border-radius: 8px; padding: 4px 10px; margin-top: 10px; }
-body.show-notes .needs { outline: 2px dashed var(--note); outline-offset: 6px; }
-
-/* header */
-header.site { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
-header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 10px; }
-header.site img { height: 58px; width: auto; mix-blend-mode: multiply; }
-header.site nav { display: flex; gap: 26px; font-size: 15px; font-weight: 500; }
-header.site nav a { text-decoration: none; color: var(--muted); }
-header.site nav a:hover { color: var(--navy); }
+header.site { position: absolute; inset: 0 0 auto 0; z-index: 10; }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: 18px; }
+header.site .logo { background: var(--paper); border-radius: 12px; padding: 6px 12px; }
+header.site .logo img { height: 40px; width: auto; mix-blend-mode: multiply; }
 header.site .btn { padding: 12px 20px; font-size: 15px; }
-@media (max-width: 860px) { header.site nav { display: none; } header.site img { height: 44px; } }
 
 /* hero */
-.hero { background: radial-gradient(1200px 500px at 85% -10%, #2a4f78 0%, transparent 60%), var(--navy); color: var(--white); padding-block: 72px 120px; overflow: hidden; }
-.hero .wrap { display: grid; grid-template-columns: 1.3fr .7fr; gap: 56px; align-items: center; }
-.hero .eyebrow { color: var(--gold); }
-.hero h1 { font-size: clamp(34px, 4.1vw, 54px); font-weight: 900; margin-top: 16px; letter-spacing: -.01em; }
+.hero { position: relative; min-height: 100svh; display: grid; align-items: end; padding-block: 120px 64px; overflow: hidden; isolation: isolate; }
+.hero video, .hero .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(270deg, rgba(12,26,43,.94) 0%, rgba(12,26,43,.78) 42%, rgba(12,26,43,.35) 100%), linear-gradient(0deg, rgba(12,26,43,.95) 0%, rgba(12,26,43,0) 45%), linear-gradient(180deg, rgba(12,26,43,.6) 0%, rgba(12,26,43,0) 32%); }
+.hero .wrap { display: grid; grid-template-columns: 1fr minmax(380px, 470px); gap: 48px; align-items: end; width: 100%; }
+.hero h1 { font-size: clamp(36px, 4vw, 56px); font-weight: 900; margin-top: 18px; }
 .hero h1 .pk { display: block; color: var(--gold); }
-.hero .lead { font-size: 19px; color: #d5deea; margin-top: 22px; max-width: 54ch; }
-.hero .ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
-.hero .assure { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 28px; font-size: 15px; color: #c6d2e0; }
-.hero .assure span { display: inline-flex; gap: 8px; align-items: center; }
-.hero .assure svg { color: var(--gold); flex: none; }
-
-/* the ticket */
-.ticket { position: relative; background: var(--paper); color: var(--ink); border-radius: 20px; box-shadow: 0 30px 70px rgba(6, 18, 33, .45); overflow: hidden; transform: rotate(-2deg); animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
-@keyframes rise { from { opacity: 0; transform: translateY(26px) rotate(-5deg); } to { opacity: 1; transform: translateY(0) rotate(-2deg); } }
-.ticket .photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
-.ticket .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
-.ticket .photo .tag { position: absolute; bottom: 14px; right: 14px; background: rgba(20,44,71,.88); color: var(--white); font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; }
-.ticket .body { padding: 22px 26px 18px; display: grid; gap: 4px; }
-.ticket .body .eyebrow { font-size: 12.5px; }
-.ticket .body h3 { font-size: 30px; font-weight: 900; color: var(--navy); }
-.ticket .perf { position: relative; border-top: 2px dashed var(--line); margin-inline: 0; }
-.ticket .perf::before, .ticket .perf::after { content: ""; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--navy); }
-.ticket .perf::before { right: -12px; } .ticket .perf::after { left: -12px; }
-.ticket .stub { display: grid; grid-template-columns: repeat(3, 1fr); padding: 16px 26px 22px; gap: 12px; }
-.ticket .stub div { display: grid; gap: 2px; }
-.ticket .stub small { font-size: 12px; color: var(--muted); font-weight: 500; }
-.ticket .stub b { font-size: 16px; color: var(--navy); font-variant-numeric: tabular-nums; }
-.ticket .stub .price b { color: var(--ok); }
-.ticket .when { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--gold-soft); border-radius: 10px; padding: 10px 14px; }
-.ticket .when b { transition: opacity .35s ease; }
-.ticket .when b.fade { opacity: 0; }
-.ticket .when a { font-size: 14px; font-weight: 600; color: var(--gold-ink); white-space: nowrap; }
-@media (max-width: 920px) { .hero .wrap { grid-template-columns: 1fr; gap: 44px; } .ticket { max-width: 460px; } }
-@media (max-width: 420px) { .ticket .stub { grid-template-columns: 1fr 1fr; } }
-
-/* pledge */
-.pledge { padding-block: 0; position: relative; z-index: 2; margin-top: -54px; }
-.pledge .card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 18px 50px rgba(20,44,71,.14); display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; padding: 26px 32px; }
-.pledge .seal { width: 74px; height: 74px; border-radius: 50%; background: var(--navy); color: var(--gold); display: grid; place-items: center; font: 900 30px var(--display); box-shadow: 0 0 0 4px var(--gold-soft); }
-.pledge h2 { font-size: 22px; color: var(--navy); }
-.pledge ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; gap: 10px 26px; flex-wrap: wrap; font-weight: 500; }
-.pledge li { display: inline-flex; gap: 8px; align-items: center; }
-.pledge li svg { color: var(--ok); }
-@media (max-width: 640px) { .pledge .card { grid-template-columns: 1fr; gap: 14px; padding: 22px; } .pledge { margin-top: -36px; } }
-
-/* pains */
-.pains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.pain { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 28px; display: grid; gap: 14px; align-content: start; }
-.pain .q { font: 700 22px/1.3 var(--display); color: var(--navy); }
-.pain::before { content: "”"; font: 900 64px/0.6 var(--display); color: var(--gold); height: 26px; }
-.pain .a { color: var(--muted); }
-.pain .a b { color: var(--ink); }
-@media (max-width: 860px) { .pains { grid-template-columns: 1fr; } }
-
-/* see first */
-.see { background: var(--white); border-block: 1px solid var(--line); }
-.see .grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 28px; align-items: stretch; }
-.player { align-self: start; position: relative; border-radius: var(--r); overflow: hidden; aspect-ratio: 16 / 10; max-width: 100%; background: radial-gradient(700px 360px at 70% 30%, #31577f 0%, transparent 70%), linear-gradient(160deg, #1d3b5d 0%, #0f2238 100%); }
-.player .mono { position: absolute; inset: 0; display: grid; place-items: center; font: 900 min(46vw, 420px)/1 var(--display); color: rgba(201,162,74,.08); pointer-events: none; user-select: none; }
-.player .speaker { position: absolute; top: 18px; left: 18px; display: flex; gap: 10px; align-items: center; color: var(--white); font-size: 14px; }
-.player .speaker img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
-.player .speaker small { display: block; color: #a9b8ca; font-size: 12.5px; }
-.player .bar { position: absolute; inset: auto 22px 62px 22px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.18); }
-.player .bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--gold); border-radius: 2px; }
-.player .time { direction: ltr; position: absolute; inset: auto 22px 72px auto; color: #a9b8ca; font-size: 12.5px; font-variant-numeric: tabular-nums; }
-.player button { position: absolute; inset: 0; margin: auto; width: 96px; height: 96px; border-radius: 50%; border: 0; background: var(--gold); color: var(--navy-deep); display: grid; place-items: center; cursor: pointer; box-shadow: 0 0 0 12px rgba(201,162,74,.25); }
-.player button:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
-.player .cap { position: absolute; inset: auto 0 0 0; padding: 18px 22px; background: linear-gradient(transparent, rgba(10,24,40,.9)); color: var(--white); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 15px; }
-.player .soon { position: absolute; top: 16px; right: 16px; background: var(--white); color: var(--navy); font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; }
-.side { display: grid; gap: 18px; align-content: stretch; }
-.sidecard.demo { align-content: space-between; }
-.sidecard .facts-mini { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; font-size: 15.5px; }
-.sidecard .facts-mini li { display: flex; gap: 10px; align-items: center; padding-block: 8px; border-top: 1px solid var(--line); }
-.sidecard .facts-mini li b { color: var(--navy); min-width: 70px; }
-.sidecard { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; display: grid; gap: 10px; align-content: start; }
-.sidecard h3 { font-size: 22px; color: var(--navy); }
-.sidecard p { color: var(--muted); font-size: 16px; }
-.sidecard .btn { justify-self: start; padding: 12px 18px; font-size: 15px; }
-@media (max-width: 860px) { .see .grid { grid-template-columns: 1fr; } }
-@media (max-width: 560px) {
-  .player { aspect-ratio: 1 / 1; }
-  .player button { width: 72px; height: 72px; box-shadow: 0 0 0 9px rgba(201,162,74,.25); }
-  .player .time { display: none; }
-  .player .bar { bottom: 70px; }
-  .player .cap { flex-direction: column; gap: 2px; font-size: 14px; padding: 14px 18px; }
-  .player .mono { font-size: 300px; }
-  .player .soon { top: auto; bottom: auto; top: 76px; right: 18px; font-size: 12px; }
-  .player .speaker { top: 16px; right: 18px; left: auto; }
-  .pledge .seal { width: 54px; height: 54px; font-size: 24px; }
+.hero .lead { font-size: 19px; color: #d3dce7; margin-top: 22px; max-width: 52ch; }
+.hero .meta { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 28px; font: 500 15px var(--text); color: #c5d0dd; }
+.hero .meta span { display: inline-flex; gap: 8px; align-items: center; }
+.hero .meta span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.quizcard { background: rgba(12,26,43,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 24px; padding: 22px; display: grid; gap: 14px; }
+.quizcard h2 { font-size: 24px; }
+.quizcard .sub { color: var(--muted); font-size: 15px; }
+.lbq { grid-template-columns: 1fr; padding: 0; gap: 16px; --q-card: transparent; --q-ink: var(--ink); --q-muted: var(--muted); --q-line: rgba(255,255,255,.18); --q-accent: var(--gold); --q-accent-ink: var(--night); --q-soft: rgba(210,171,85,.16); --q-display: var(--display); --q-text: var(--text); }
+.lbq .lbq-ticket { order: -1; }
+.lbq .lbq-tk-top { display: none; }
+.lbq .lbq-tk-perf { display: none; }
+.lbq .lbq-tk-rows { grid-template-columns: repeat(3, 1fr); column-gap: 14px; padding: 10px 14px; }
+.lbq .lbq-tk-row { flex-direction: column; gap: 0; border: 0; padding: 0; font-size: 13px; }
+@media (max-width: 960px) {
+  .hero { min-height: auto; padding-block: 110px 48px; align-items: start; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
 }
 
-/* the lecture */
-.lecture { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: start; }
-.lecture .big { font: 900 clamp(34px, 4.4vw, 52px)/1.15 var(--display); color: var(--navy); }
-.lecture .q { font-size: 19px; color: var(--muted); margin-top: 14px; }
-.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
-.facts div { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
-.facts small { display: block; color: var(--muted); font-size: 13px; }
-.facts b { font-size: 17px; color: var(--navy); }
-.learn { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 30px; }
-.learn h3 { font-size: 22px; color: var(--navy); margin-bottom: 16px; }
-.learn ol { margin: 0; padding: 0; list-style: none; counter-reset: l; display: grid; gap: 14px; }
-.learn li { counter-increment: l; display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: baseline; font-size: 17.5px; }
-.learn li::before { content: counter(l, decimal-leading-zero); font: 700 18px var(--display); color: var(--gold-ink); }
-.fits { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
-.fits span { background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; font-size: 14.5px; }
-@media (max-width: 860px) { .lecture { grid-template-columns: 1fr; gap: 28px; } }
-@media (max-width: 480px) { .facts { grid-template-columns: 1fr 1fr; } }
 
-/* the honest answer */
-.honest { background: var(--navy); color: var(--white); }
-.honest .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-.honest .eyebrow { color: var(--gold); }
-.honest h2 { font-size: clamp(30px, 4vw, 46px); font-weight: 700; margin-top: 12px; }
-.honest .ans { font-size: 19px; color: #d5deea; display: grid; gap: 16px; }
-.honest .ans b { color: var(--white); }
-.flow { display: grid; gap: 12px; }
-.flow div { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 14px 16px; }
-.flow i { font: 700 18px var(--display); color: var(--gold); font-style: normal; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold); display: grid; place-items: center; }
-.flow div.no { border-style: dashed; }
-@media (max-width: 860px) { .honest .grid { grid-template-columns: 1fr; gap: 32px; } }
+/* reel */
+.reelsec { background: linear-gradient(180deg, var(--night), var(--navy)); }
+.reelsec .grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 72px; align-items: center; }
+.reel { position: relative; width: min(100%, 440px); justify-self: center; aspect-ratio: 4 / 5; border-radius: 26px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--line), 0 50px 100px rgba(0,0,0,.5); }
+.reel video { width: 100%; height: 100%; object-fit: cover; }
+.reel .play { position: absolute; inset: 0; border: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.6)); display: grid; place-items: center; cursor: pointer; color: #fff; }
+.reel .play span { width: 92px; height: 92px; border-radius: 50%; border: 1.5px solid var(--gold); display: grid; place-items: center; background: rgba(12,26,43,.55); backdrop-filter: blur(4px); color: var(--gold); }
+.reel .play small { position: absolute; bottom: 22px; inset-inline: 18px; text-align: center; font: 500 14.5px var(--text); }
+.reel.is-playing .play { display: none; }
+.quote { font: 700 clamp(30px, 3.6vw, 46px)/1.3 var(--display); color: var(--ink); }
+.quote em { font-style: normal; color: var(--gold); }
+.quote-by { margin-top: 22px; display: flex; gap: 12px; align-items: center; color: var(--muted); }
+.quote-by img { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--gold); }
+.quote-by b { color: var(--ink); display: block; }
+.takeaways { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.takeaways li { display: grid; grid-template-columns: 52px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
+.takeaways li span { font: 700 18px var(--display); color: var(--gold); }
+@media (max-width: 900px) { .reelsec .grid { grid-template-columns: 1fr; gap: 44px; } .reel { width: 100%; } }
+
+/* strip of real photos */
+.strip { padding-block: 0; }
+.strip .row { display: grid; grid-template-columns: 1.3fr 1fr 1.3fr; gap: 12px; height: 360px; }
+.strip figure { margin: 0; overflow: hidden; border-radius: 14px; }
+.strip img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.92); transition: transform .8s ease; }
+.strip figure:hover img { transform: scale(1.03); }
+@media (max-width: 760px) { .strip .row { grid-template-columns: 1fr 1fr; height: auto; } .strip figure { aspect-ratio: 4 / 3; } .strip figure:first-child { grid-column: span 2; aspect-ratio: 16 / 9; } }
+
+/* value */
+.value .grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; }
+.value h2 { font-size: clamp(32px, 4.2vw, 50px); margin-top: 14px; }
+.value .intro { margin-top: 22px; font-size: 18.5px; color: #cdd7e3; max-width: 52ch; }
+.vals { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.vals div { border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: grid; gap: 10px; align-content: start; background: rgba(255,255,255,.03); }
+.vals b { font: 700 18px var(--display); color: var(--gold); }
+.vals h3 { font-size: 21px; }
+.vals p { color: var(--muted); font-size: 16px; }
+@media (max-width: 900px) { .value .grid { grid-template-columns: 1fr; gap: 36px; } }
+@media (max-width: 520px) { .vals { grid-template-columns: 1fr; } }
+
+/* yair: the earlier portrait, with a frame from the lecture */
+.yair { background: var(--navy); }
+.yair .grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 72px; align-items: center; }
+.duo { margin: 0; position: relative; padding-bottom: 60px; }
+.duo .main { border-radius: 22px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 18%; width: min(100%, 420px); }
+.duo .inset { margin: 0; position: absolute; left: 0; bottom: 0; width: 46%; border-radius: 16px; overflow: hidden; border: 4px solid var(--navy); box-shadow: 0 24px 50px rgba(0,0,0,.4); }
+.duo .inset img { aspect-ratio: 1 / 1; object-fit: cover; width: 100%; }
+.duo .inset figcaption { position: absolute; bottom: 8px; right: 8px; background: rgba(12,26,43,.85); color: var(--ink); font: 600 12px var(--text); padding: 4px 9px; border-radius: 999px; }
+.yair .txt { display: grid; gap: 16px; font-size: 18px; color: #cdd7e3; }
+.yair h2 { font-size: clamp(32px, 4vw, 50px); color: var(--ink); }
+.yair blockquote { margin: 6px 0 0; font: 700 22px/1.5 var(--display); color: var(--gold-2); border-right: 2px solid var(--gold); padding-right: 18px; }
+@media (max-width: 900px) { .yair .grid { grid-template-columns: 1fr; gap: 40px; } .duo { max-width: 440px; } }
 
 /* series */
-.series { display: grid; gap: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
-.srow { display: grid; grid-template-columns: 64px 1fr auto; gap: 16px; align-items: center; padding: 18px 24px; border-bottom: 1px solid var(--line); }
-.srow:last-child { border-bottom: 0; }
-.srow .n { font: 700 22px var(--display); color: var(--gold-ink); }
-.srow h3 { font-size: 19px; color: var(--navy); }
-.srow p { font-size: 15px; color: var(--muted); }
-.srow .chip { font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: var(--paper); color: var(--muted); white-space: nowrap; }
-.srow.first { background: var(--gold-soft); }
-.srow.first .chip { background: var(--ok); color: var(--white); }
-.series-foot { margin-top: 16px; color: var(--muted); }
-@media (max-width: 560px) { .srow { grid-template-columns: 40px 1fr; } .srow .chip { grid-column: 2; justify-self: start; } }
-
-/* yair */
-.yair { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; }
-.yair figure { margin: 0; position: relative; }
-.yair figure img { border-radius: var(--r); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
-.yair figure figcaption { position: absolute; bottom: -18px; left: 24px; background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; font-size: 14px; box-shadow: 0 10px 30px rgba(20,44,71,.12); }
-.yair figure figcaption b { display: block; color: var(--navy); font-size: 16px; }
-.yair .txt { display: grid; gap: 16px; font-size: 18px; color: #2e3a48; }
-.yair .txt h2 { font-size: clamp(30px, 4vw, 44px); color: var(--navy); }
-.yair .quote { font: 700 22px/1.4 var(--display); color: var(--navy); border-right: 3px solid var(--gold); padding-right: 18px; }
-@media (max-width: 860px) { .yair { grid-template-columns: 1fr; gap: 40px; } .yair figure { max-width: 420px; } }
-
-/* referees */
-.refs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.ref { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 28px; display: grid; gap: 16px; }
-.ref blockquote { margin: 0; font: 500 20px/1.5 var(--display); color: var(--navy); }
-.ref .who { display: flex; gap: 12px; align-items: center; }
-.ref .av { width: 46px; height: 46px; border-radius: 50%; background: var(--paper); border: 1px solid var(--line); display: grid; place-items: center; font-weight: 700; color: var(--gold-ink); }
-.ref .who small { display: block; color: var(--muted); }
-.ref .call { font-size: 14px; color: var(--gold-ink); font-weight: 600; }
-@media (max-width: 760px) { .refs { grid-template-columns: 1fr; } }
-
-/* steps */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: s; }
-.step { position: relative; padding: 28px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); display: grid; gap: 10px; }
-.step::before { counter-increment: s; content: counter(s); font: 900 44px/1 var(--display); color: var(--gold); }
-.step h3 { font-size: 21px; color: var(--navy); }
-.step p { color: var(--muted); font-size: 16px; }
-@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+.srows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.srows li { display: grid; grid-template-columns: 64px 1fr auto; gap: 18px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.srows span { font: 700 24px var(--display); color: var(--gold); }
+.srows h3 { font-size: 21px; }
+.srows p { color: var(--muted); font-size: 16px; }
+.srows em { font: 600 13px var(--text); font-style: normal; color: var(--night); background: var(--gold); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+.series-foot { margin-top: 20px; color: var(--muted); }
+@media (max-width: 600px) { .srows li { grid-template-columns: 44px 1fr; } .srows em { grid-column: 2; justify-self: start; } }
 
 /* faq */
-.faq { display: grid; gap: 10px; max-width: 860px; }
-.faq details { background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
-.faq summary { cursor: pointer; list-style: none; padding: 18px 22px; font-weight: 600; font-size: 17.5px; display: flex; justify-content: space-between; gap: 16px; color: var(--navy); }
+.faq { display: grid; max-width: 880px; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; padding: 22px 0; font: 700 21px/1.4 var(--display); display: flex; justify-content: space-between; gap: 16px; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font: 700 22px/1 var(--display); color: var(--gold-ink); flex: none; }
+.faq summary::after { content: "+"; color: var(--gold); font-size: 26px; line-height: 1; }
 .faq details[open] summary::after { content: "−"; }
-.faq summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 12px; }
-.faq .a { padding: 0 22px 20px; color: #3a4655; }
+.faq summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.faq .a { padding: 0 0 22px; color: var(--muted); max-width: 70ch; }
 
-/* booking */
-.book { background: var(--navy); color: var(--white); }
-.book .grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
-.book h2 { font-size: clamp(30px, 4vw, 46px); }
-.book .sub { color: #d5deea; font-size: 18px; margin-top: 14px; }
-.book .alt { margin-top: 26px; display: grid; gap: 8px; color: #c6d2e0; font-size: 16px; }
-.book .alt a { color: var(--gold); font-weight: 600; text-decoration: none; }
-.book-assure { list-style: none; margin: 30px 0 0; padding: 26px 0 0; border-top: 1px solid rgba(255,255,255,.14); display: grid; gap: 12px; color: #e3e9f0; }
-.book-assure li { display: flex; gap: 10px; align-items: center; }
-.book-assure li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; }
-.panel { background: var(--paper); color: var(--ink); border-radius: 18px; padding: 28px; display: grid; gap: 18px; }
-.panel h3 { font-size: 20px; color: var(--navy); }
-.who-calls { display: flex; gap: 12px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-.who-calls img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); flex: none; }
-.who-calls b { display: block; color: var(--navy); }
-.who-calls small { color: var(--muted); font-size: 14px; }
-.slots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.slot { font: inherit; text-align: right; border: 1.5px solid var(--line); background: var(--white); border-radius: 12px; padding: 12px 14px; cursor: pointer; display: grid; gap: 2px; }
-.slot b { color: var(--navy); font-size: 16px; }
-.slot small { color: var(--muted); font-size: 13.5px; }
-.slot[aria-pressed="true"] { border-color: var(--navy); background: var(--gold-soft); box-shadow: inset 0 0 0 1px var(--navy); }
-.slot:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.fields label { display: grid; gap: 4px; font-size: 14px; font-weight: 500; color: var(--muted); }
-.fields input, .fields select { font: inherit; font-size: 16px; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--white); color: var(--ink); }
-.fields input:focus, .fields select:focus { outline: 0; border-color: var(--navy); }
-.fields .full { grid-column: 1 / -1; }
-.panel .btn { width: 100%; }
-.panel .fine { font-size: 13.5px; color: var(--muted); text-align: center; }
-.done { display: none; text-align: center; padding: 20px 0; gap: 10px; }
-.done b { font: 700 24px var(--display); color: var(--navy); }
-.panel.sent form { display: none; }
-.panel.sent .done { display: grid; }
-@media (max-width: 860px) { .book .grid { grid-template-columns: 1fr; gap: 32px; } }
-@media (max-width: 460px) { .slots, .fields { grid-template-columns: 1fr; } }
-
-footer { background: var(--navy-deep); color: #9fb0c4; font-size: 14px; padding-block: 28px; }
-footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-
-.fab { opacity: 0; pointer-events: none; transform: translateY(12px); transition: opacity .25s ease, transform .25s ease; }
-.fab.on { opacity: 1; pointer-events: auto; transform: none; }
-.fab { position: fixed; left: max(18px, env(safe-area-inset-left, 0px)); bottom: max(18px, env(safe-area-inset-bottom, 0px)); z-index: 30; width: 64px; height: 64px; border-radius: 50%; background: var(--gold); color: var(--navy-deep); display: grid; place-items: center; text-align: center; font: 700 12.5px/1.15 var(--text); text-decoration: none; box-shadow: 0 12px 30px rgba(10, 24, 40, .35); }
-.fab:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
-@media (max-width: 560px) {
-  .fab { inset: auto 0 0 0; width: auto; height: auto; border-radius: 0; display: block; padding: 15px max(16px, env(safe-area-inset-right, 0px)) calc(15px + env(safe-area-inset-bottom, 0px)); font-size: 16px; box-shadow: 0 -8px 24px rgba(10,24,40,.18); }
-  .fab br { display: none; }
-  .fab::after { content: " להרצאה"; }
-  body { padding-bottom: 60px; }
-}
+.close { text-align: center; background: radial-gradient(800px 380px at 50% 0%, rgba(210,171,85,.18), transparent 70%), var(--night); }
+.close h2 { font-size: clamp(32px, 4.6vw, 56px); }
+.close h2 .pk { display: block; color: var(--gold); }
+.close .btn { margin-top: 26px; }
+.close .close-sub { color: var(--muted); margin-top: 14px; font-size: 18px; }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding-block: 22px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+@media (max-width: 560px) { section { padding-block: 70px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .strip img { transition: none; } }
 </style>
 </head>
 <body>
 
-<div class="draftbar">
-  <div class="wrap">
-    <span>טיוטה להצגה, הוכנה על ידי LeadBound. המקומות המסומנים מחכים לחומרים או לאישור שלכם.</span>
-    <button type="button" id="toggleNotes">הסתר הערות</button>
-  </div>
-</div>
-
 <header class="site">
   <div class="wrap">
-    <a href="#top" aria-label="אלפא קפיטל"><img src="assets/logo-crop.png" alt="אלפא קפיטל"></a>
-    <nav aria-label="ניווט">
-      <a href="#see">לראות לפני</a>
-      <a href="#lecture">ההרצאה</a>
-      <a href="#honest">איך אנחנו מרוויחים</a>
-      <a href="#yair">יאיר</a>
-      <a href="#faq">שאלות</a>
-    </nav>
-    <a class="btn btn-navy" href="#book">בחירת מועד</a>
+    <span class="logo"><img src="assets/logo-crop.png" alt="אלפא קפיטל"></span>
+    <a class="btn btn-line" href="#reel">לראות קטע מההרצאה</a>
   </div>
 </header>
 
-<main id="top">
-
+<main>
 <section class="hero">
+  <img class="poster" src="assets/loop-wide.jpg" alt="">
+  <video data-loop data-wide="assets/loop-wide.mp4" data-tall="assets/loop-tall.mp4" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video>
   <div class="wrap">
     <div>
-      <div class="eyebrow">הרצאת היכרות לעובדים · אצלכם במשרד · ללא עלות</div>
+      <span class="eyebrow">הרצאת העשרה פיננסית לעובדים</span>
       <h1>העובדים שלכם יודעים להרוויח כסף. <span class="pk">הגיע הזמן שילמדו מה לעשות איתו.</span></h1>
-      <p class="lead">שעה אחת עם יאיר קוליק מאלפא קפיטל, בהאפי האוור, בארוחת צהריים או בפורום מנהלים. מה עושים עם הכסף שחוסכים, איך בוחרים בין אפיקי השקעה, ואילו טעויות כדאי לחסוך.</p>
-      <div class="ctas">
-        <a class="btn btn-gold" href="#book">בחירת מועד להרצאה</a>
-        <a class="btn btn-ghost" href="#see">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          לראות קטע מההרצאה
-        </a>
-      </div>
-      <div class="assure">
-        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>בלי מכירה</span>
-        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>בלי התחייבות להמשך</span>
-        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>בלי ידע קודם</span>
-      </div>
+      <p class="lead">יאיר קוליק מאלפא קפיטל מגיע אליכם למשרד לשעה של ידע פיננסי בגובה העיניים: מהבנת הכסף ועד לבניית אסטרטגיית השקעות חכמה.</p>
+      <div class="meta"><span>כשעה, כולל שאלות</span><span>אצלכם במשרד</span><span>מותאם לקהל שלכם</span></div>
     </div>
-
-    <div class="ticket" aria-label="כרטיס ההרצאה">
-      <div class="photo">
-        <img src="assets/yair-talk.jpg" alt="יאיר קוליק מדבר">
-        <span class="tag">יאיר קוליק · אלפא קפיטל</span>
-      </div>
-      <div class="body">
-        <span class="eyebrow">מפגש 01 · הרצאת היכרות</span>
-        <h3>מחיסכון לביטחון כלכלי</h3>
-      </div>
-      <div class="perf" aria-hidden="true"></div>
-      <div class="stub">
-        <div><small>משך</small><b>כשעה</b></div>
-        <div><small>איפה</small><b>אצלכם</b></div>
-        <div class="price"><small>עלות</small><b>₪0</b></div>
-        <div class="when"><span><small>מועד פנוי</small><br><b id="slotText">יום ג׳ · 12:30 · ארוחת צהריים</b></span><a href="#book">לשריין ←</a></div>
-      </div>
+    <div class="quizcard" id="ask">
+      <h2>בואו נתאים לכם הרצאה</h2>
+      <p class="sub">שלוש שאלות בלחיצה, משאירים מספר, ויאיר חוזר אליכם לתאם.</p>
+      <div data-quiz></div>
     </div>
   </div>
 </section>
 
-<section class="pledge" aria-label="ההתחייבות">
-  <div class="wrap"><div class="card">
-    <div class="seal" aria-hidden="true">α</div>
-    <div class="needs">
-      <h2>ההתחייבות של יאיר, בכתב: ההרצאה היא הרצאה.</h2>
-      <ul>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>לא מוכרים עסקאות</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>לא ממליצים על מוצר פיננסי</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>לא אוספים פרטים של עובדים</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>לא מתקשרים לעובדים אחרי</li>
-      </ul>
-      <span class="note">לאישור שלכם: ארבע ההתחייבויות וחתימה של יאיר</span>
+<section class="reelsec" id="reel">
+  <div class="wrap grid">
+    <div class="reel" data-reel>
+      <video src="assets/reel45.mp4" poster="assets/reel45-poster.jpg" playsinline preload="metadata"><track kind="captions" srclang="he" label="עברית" src="assets/reel.he.vtt" default></video>
+      <button class="play" type="button" data-play aria-label="צפייה בקטע מההרצאה, עם סאונד">
+        <span><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <small>20 שניות מתוך ההרצאה · עם סאונד</small>
+      </button>
     </div>
-  </div></div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">נשמע מוכר?</span>
-      <h2>שלוש שאלות ששואלים אותנו לפני כל הרצאה. בצדק.</h2>
-    </div>
-    <div class="pains">
-      <div class="pain"><p class="q">עוד הרצאת העשרה שאף אחד לא יזכור?</p><p class="a">כאן העובדים יוצאים עם משהו שהם משתמשים בו באותו ערב: <b>איך לבדוק לאן הולך הכסף שהם חוסכים</b>, ואיך לבחור בין אפיקים בלי להסתמך על טיפ של חבר.</p></div>
-      <div class="pain"><p class="q">זמן העובדים הוא המשאב הכי יקר שלנו.</p><p class="a">לכן ההרצאה נכנסת <b>לזמן שכבר קיים</b>: ארוחת צהריים, האפי האוור או פורום מנהלים. שעה, כולל שאלות. ואפשר לראות קטע לפני שמחליטים.</p></div>
-      <div class="pain"><p class="q">מי שנותן הרצאה בחינם רוצה למכור משהו.</p><p class="a">שאלה הוגנת, ולכן <b>אנחנו עונים עליה כאן בגלוי</b>: מה אנחנו מרוויחים, ומה לא יקרה בהרצאה. <a href="#honest">לתשובה המלאה</a>.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="see" id="see">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">לראות לפני שמחליטים</span>
-      <h2>שלוש דקות מתוך הרצאה אמיתית.</h2>
-      <p>אתם לא צריכים לסמוך על התיאור. תראו איך יאיר מדבר עם קהל, ותחליטו אם זה מתאים לעובדים שלכם.</p>
-    </div>
-    <div class="grid">
-      <div class="player needs">
-        <span class="mono" aria-hidden="true">α</span>
-        <span class="speaker"><img src="assets/yair-face.jpg" alt=""><span><b>יאיר קוליק</b><small>אלפא קפיטל</small></span></span>
-        <span class="soon">הקליפ יעלה בקרוב</span>
-        <span class="time" aria-hidden="true">00:00 / 03:00</span>
-        <span class="bar" aria-hidden="true"><i></i></span>
-        <button type="button" aria-label="נגן קטע מההרצאה"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-        <div class="cap"><b>"מחיסכון לביטחון כלכלי"</b><span>קטע של 3 דקות · Rooms פתח תקווה</span></div>
-      </div>
-      <div class="side">
-        <div class="sidecard demo needs">
-          <div style="display:grid;gap:10px">
-            <span class="eyebrow">או, לדבר קודם</span>
-            <h3>רוצים לשמוע על התוכן לפני שקובעים?</h3>
-            <p>שיחה קצרה עם יאיר: עוברים יחד על ההרצאה, ומתאימים אותה לעובדים שלכם.</p>
-            <ul class="facts-mini">
-              <li><b>עם מי</b>יאיר קוליק, המרצה</li>
-              <li><b>על מה</b>התוכן, הקהל ומה הכי רלוונטי אצלכם</li>
-              <li><b>עלות</b>ללא, ובלי התחייבות</li>
-            </ul>
-          </div>
-          <a class="btn btn-navy" href="#book">לתאם שיחה עם יאיר</a>
-        </div>
-        <div class="sidecard needs draft-only">
-          <h3>רוצים לשאול מישהו שכבר שמע?</h3>
-          <p>נשמח לחבר אתכם לשני מנהלים שאירחו את ההרצאה. שיחה של חמש דקות, בלי אנחנו על הקו.</p>
-          <span class="note">חסר: שני ממליצים שהסכימו</span>
-        </div>
-      </div>
-    </div>
-    <span class="note">חסר: הקליפ מההרצאה ברומס. עד שיש קליפ, הכפתור מוביל לבחירת מועד.</span>
-  </div>
-</section>
-
-<section id="lecture">
-  <div class="wrap lecture">
     <div>
-      <span class="eyebrow">ההרצאה הראשונה, עלינו</span>
-      <h2 class="big">מחיסכון לביטחון כלכלי</h2>
-      <p class="q">איך הופכים הכנסה, חסכונות ונכסים קיימים לתוכנית שמקדמת אותנו ליעדים הכלכליים שלנו?</p>
-      <div class="facts">
-        <div><small>משך</small><b>כשעה</b></div>
-        <div><small>מקום</small><b>אצלכם במשרד</b></div>
-        <div><small>ידע קודם</small><b>לא נדרש</b></div>
-      </div>
-    </div>
-    <div class="learn">
-      <h3>מה העובדים לוקחים איתם</h3>
-      <ol>
-        <li>ההבדל בין חיסכון לבין בניית הון.</li>
-        <li>איך מגדירים יעדים כלכליים לטווח הקצר והארוך.</li>
-        <li>היכרות עם אפיקי ההשקעה המרכזיים, בשפה פשוטה.</li>
-        <li>עקרונות לבניית תיק השקעות שמתאים למצב הכלכלי של כל אחד.</li>
-      </ol>
-      <div class="fits" aria-label="מתאים ל">
-        <span>האפי האוור</span><span>ארוחת צהריים</span><span>פורום מנהלים</span><span>יום הנהלה</span>
-      </div>
+      <span class="eyebrow">מתוך ההרצאה</span>
+      <div class="rule" style="margin:18px 0 24px"></div>
+      <p class="quote">"אני רוצה לתת לכם פה, ב-45, 50 הדקות הקרובות, <em>חמישה כלים פרקטיים</em> שתוכלו לקחת לעצמכם."</p>
+      <div class="quote-by"><img src="assets/yair-face.jpg" alt=""><span><b>יאיר קוליק</b>בפתיחת ההרצאה, נובמבר 2026</span></div>
+      <span class="note">לאישור: הציטוט והכתוביות לפי ההקלטה, לבדוק מול הסרטון</span>
+      <ul class="takeaways">
+        <li><span>01</span>ההבדל בין חיסכון לבין בניית הון</li>
+        <li><span>02</span>איך מגדירים יעדים כלכליים לטווח הקצר והארוך</li>
+        <li><span>03</span>אפיקי ההשקעה המרכזיים, בשפה פשוטה</li>
+        <li><span>04</span>עקרונות לתיק שמתאים למצב של כל אחד</li>
+        <li><span>05</span>קישור עם כל הכלים, לשימוש אחרי ההרצאה</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="honest" id="honest">
+<section class="strip" aria-label="תמונות מההרצאה">
+  <div class="wrap">
+    <div class="row">
+      <figure><img src="assets/room-1443.jpg" alt="החדר בזמן ההרצאה" loading="lazy"></figure>
+      <figure><img src="assets/talk-5345.jpg" alt="יאיר מרצה מול העובדים" loading="lazy"></figure>
+      <figure><img src="assets/room-1447.jpg" alt="העובדים מקשיבים" loading="lazy"></figure>
+    </div>
+    <span class="note">לאישור: הלוגו של החברה המארחת רואים בתמונות. צריך את האישור שלהם לדף ציבורי</span>
+  </div>
+</section>
+
+<section class="value">
   <div class="wrap grid">
     <div>
-      <span class="eyebrow">שאלה הוגנת</span>
-      <h2>אם ההרצאה בחינם, איך אנחנו מרוויחים?</h2>
-      <div class="ans" style="margin-top:22px">
-        <p>אלפא קפיטל מלווה אנשים בבניית תוכנית השקעות אישית. <b>חלק מהעובדים פונים אלינו אחרי ההרצאה, ביוזמתם.</b> זה הכול.</p>
-        <p>אם אתם רוצים להמשיך לעוד הרצאות מהסדרה, הן בתשלום, ואתם יודעים את התנאים מראש.</p>
-      </div>
-      <span class="note">לאישור שלכם: הניסוח של המודל העסקי</span>
+      <span class="eyebrow">הערך לעובדים</span>
+      <h2>הרבה מעבר לעוד הרצאת העשרה.</h2>
+      <p class="intro">העובדים שלכם משקיעים שנים בפיתוח הקריירה ובהגדלת ההכנסה. אבל כמה מהם באמת יודעים מה לעשות עם הכסף שהם מרוויחים? בין משכנתאות, חסכונות, שוק ההון והזדמנויות נדל״ן, קל ללכת לאיבוד. יאיר מגיע אליכם כדי לעשות סדר.</p>
     </div>
-    <div class="flow" aria-label="מה קורה ומה לא">
-      <div><i>1</i><span>יאיר מגיע ומעביר הרצאה של שעה. שאלות פתוחות לכולם.</span></div>
-      <div><i>2</i><span>מי שרוצה, משאיר פרטים בעצמו. אף אחד לא נדרש.</span></div>
-      <div class="no"><i>✕</i><span>אין רשימת משתתפים, אין טלפונים מהארגון, אין מכירה בחדר.</span></div>
-      <div><i>3</i><span>אתם מחליטים אם להמשיך לעוד הרצאה. בלי חבילות.</span></div>
+    <div class="vals">
+      <div><b>01</b><h3>ידע שאפשר לקחת הביתה</h3><p>כלים מעשיים להבנת עולם ההשקעות ולקבלת החלטות כלכליות מושכלות.</p></div>
+      <div><b>02</b><h3>השקעות בשפה פשוטה</h3><p>בלי מושגים מסובכים, בלי הבטחות להתעשרות מהירה ובלי צורך בידע מוקדם.</p></div>
+      <div><b>03</b><h3>חשיבה לפני השקעה</h3><p>איך בוחנים הזדמנויות, מזהים סיכונים ומתאימים החלטות למטרות.</p></div>
+      <div><b>04</b><h3>שיחה בגובה העיניים</h3><p>הרצאה אינטראקטיבית עם דוגמאות מהחיים וזמן לשאלות של העובדים.</p></div>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">אם תרצו להמשיך</span>
-      <h2>סדרה של 6 מפגשים. מחליטים אחרי כל אחד.</h2>
-    </div>
-    <div class="series">
-      <div class="srow first"><span class="n">01</span><div><h3>מחיסכון לביטחון כלכלי</h3><p>מה עושים עם הכסף שחוסכים, ואיך בוחרים בין אפיקים.</p></div><span class="chip">ללא עלות</span></div>
-      <div class="srow"><span class="n">02</span><div><h3>פנסיה ותכנון פרישה</h3><p>החיסכון הפנסיוני כחלק מהתוכנית: מסלולים, דמי ניהול וריבית דריבית.</p></div><span class="chip">הרצאת המשך</span></div>
-      <div class="srow"><span class="n">03</span><div><h3>מינוף וניהול סיכונים</h3><p>מתי הלוואה מייצרת הזדמנות, ומתי היא מסכנת את ההון.</p></div><span class="chip">הרצאת המשך</span></div>
-      <div class="srow"><span class="n">04</span><div><h3>נדל״ן בישראל</h3><p>איך בוחנים עסקה: תשואה, מימון, מיסוי וסיכונים.</p></div><span class="chip">הרצאת המשך</span></div>
-      <div class="srow"><span class="n">05</span><div><h3>השקעה בקרקעות</h3><p>שלבי תכנון, נזילות ואי ודאות, לפני שמשקיעים.</p></div><span class="chip">הרצאת המשך</span></div>
-      <div class="srow"><span class="n">06</span><div><h3>השקעות מעבר לים</h3><p>מטבע, מיסוי וניהול מרחוק: מתי נכון להסתכל החוצה.</p></div><span class="chip">הרצאת המשך</span></div>
-    </div>
-    <p class="series-foot">אין חבילות ואין התחייבות. אהבתם? בוחרים את המפגש הבא שמעניין את העובדים.</p>
-  </div>
-</section>
-
-<section class="see" id="yair">
-  <div class="wrap yair">
-    <figure>
-      <img src="assets/yair-roof.jpg" alt="יאיר קוליק">
-      <figcaption><b>יאיר קוליק</b>מרצה מוביל, אלפא קפיטל</figcaption>
+<section class="yair">
+  <div class="wrap grid">
+    <figure class="duo">
+      <img class="main" src="assets/yair-talk.jpg" alt="יאיר קוליק">
+      <figure class="inset"><img src="assets/yair-stage.jpg" alt="יאיר מרצה מול עובדים" loading="lazy"><figcaption>בהרצאה, נובמבר 2026</figcaption></figure>
     </figure>
     <div class="txt">
       <span class="eyebrow">המרצה</span>
-      <h2>נעים להכיר, יאיר קוליק.</h2>
-      <p>יאיר מלווה משקיעים בתהליכי תכנון כלכלי ובניית אסטרטגיות השקעה. הוא מאמין שהשקעה נכונה לא מתחילה בבחירת עסקה, אלא בהבנת המטרות, האפשרויות והצרכים של כל אדם.</p>
-      <p>את הגישה הזאת הוא מביא להרצאות: ידע פיננסי בגובה העיניים, דוגמאות מהחיים, וזמן אמיתי לשאלות של העובדים.</p>
-      <p class="quote">בלי הבטחות להתעשרות מהירה. בלי קיצורי דרך. עם הרבה ידע מעשי וחשיבה לטווח ארוך.</p>
+      <h2>נעים מאוד, יאיר קוליק.</h2>
+      <p>יאיר מלווה משקיעים בתהליכי תכנון כלכלי ובניית אסטרטגיות השקעה. מתוך הניסיון שלו, הוא מאמין שהשקעה נכונה לא מתחילה בבחירת עסקה, אלא בהבנת המטרות, האפשרויות והצרכים של כל אדם.</p>
+      <p>את הגישה הזאת הוא מביא גם להרצאות: ידע פיננסי בגובה העיניים, דוגמאות מהחיים, וכלים שעוזרים להבין את עולם ההשקעות לפני שמקבלים החלטות משמעותיות.</p>
+      <blockquote>בלי הבטחות להתעשרות מהירה. בלי קיצורי דרך. עם הרבה ידע מעשי וחשיבה לטווח ארוך.</blockquote>
     </div>
   </div>
 </section>
 
-<section class="draft-only">
+<section class="series">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">מי שכבר אירחו</span>
-      <h2>מה אומרים מנהלים ששמעו את ההרצאה.</h2>
-    </div>
-    <div class="refs">
-      <div class="ref needs"><blockquote>כאן ייכנס משפט אמיתי של מי שאירחו את ההרצאה, במילים שלהם.</blockquote><div class="who"><span class="av" aria-hidden="true">?</span><span><b>שם מלא</b><small>תפקיד · חברה</small></span></div><span class="call">זמינים לשיחה קצרה</span></div>
-      <div class="ref needs"><blockquote>כאן ייכנס משפט של ממליץ שני, עדיף מתחום אחר.</blockquote><div class="who"><span class="av" aria-hidden="true">?</span><span><b>שם מלא</b><small>תפקיד · חברה</small></span></div><span class="call">זמינים לשיחה קצרה</span></div>
-    </div>
-    <span class="note">חסר: שני ממליצים בשם. בלי שמות אמיתיים, האזור הזה יורד מהדף.</span>
+    <div class="sec-head"><span class="eyebrow">הסדרה</span><h2>מתחילים בהרצאת היכרות, וממשיכים רק אם מתאים.</h2></div>
+    <ol class="srows">
+      <li class="first"><span>01</span><div><h3>מחיסכון לביטחון כלכלי</h3><p>איך הופכים הכנסה, חסכונות ונכסים קיימים לתוכנית שמקדמת אותנו ליעדים שלנו.</p></div><em>הרצאת ההיכרות</em></li>
+      <li><span>02</span><div><h3>הפנסיה שלכם היא חלק מתיק ההשקעות</h3><p>קרנות פנסיה, קופות גמל וקרנות השתלמות, ותכנון לקראת פרישה.</p></div></li>
+      <li><span>03</span><div><h3>מינוף חכם</h3><p>איך משלבים מינוף בתיק ההשקעות תוך ניהול הסיכונים.</p></div></li>
+      <li><span>04</span><div><h3>נדל״ן בישראל</h3><p>איך בוחרים את ההשקעה הנכונה, ומה בודקים לפני עסקה.</p></div></li>
+      <li><span>05</span><div><h3>השקעה בקרקעות</h3><p>להבין את הפוטנציאל ואת הסיכונים לפני שמשקיעים.</p></div></li>
+      <li><span>06</span><div><h3>השקעות מעבר לים</h3><p>מתי נכון להסתכל מעבר לישראל, ומה זה אומר על התיק.</p></div></li>
+    </ol>
+    <p class="series-foot">אין חבילות. אחרי כל מפגש מחליטים אם להמשיך למפגש הבא.</p>
   </div>
 </section>
 
-<section class="see">
+<section>
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">איך זה עובד</span>
-      <h2>פשוט לארגן. משמעותי לעובדים.</h2>
-    </div>
-    <div class="steps">
-      <div class="step"><h3>בוחרים מועד</h3><p>שני חלונות פנויים בכל שבוע. בוחרים אחד, ויאיר חוזר אליכם תוך שעה לאישור.</p></div>
-      <div class="step"><h3>יאיר מגיע אליכם</h3><p>שעה בהאפי האוור, בארוחת צהריים או בפורום מנהלים. מקרן ומקום לשבת, זה כל מה שצריך.</p></div>
-      <div class="step"><h3>מחליטים אם להמשיך</h3><p>אהבתם? בוחרים את המפגש הבא. לא מתאים? אין שום התחייבות.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">שאלות נפוצות</span>
-      <h2>מה ששואלים אותנו לפני שקובעים.</h2>
-    </div>
+    <div class="sec-head"><span class="eyebrow">שאלות נפוצות</span><h2>מה ששואלים לפני שקובעים</h2></div>
     <div class="faq">
-      <details><summary>ההרצאה באמת בלי עלות?</summary><p class="a">כן. הרצאת ההיכרות, הראשונה בסדרה, ללא עלות וללא התחייבות. ההרצאות הבאות בתשלום, ותדעו את התנאים מראש.</p></details>
-      <details><summary>אז איך אתם מרוויחים?</summary><p class="a">חלק מהעובדים פונים אלינו אחרי ההרצאה, ביוזמתם, לליווי בבניית תוכנית השקעות. בהרצאה עצמה לא מוכרים כלום. <a href="#honest">הפירוט המלא</a>.</p></details>
-      <details><summary>יאיר ימכור משהו לעובדים?</summary><p class="a">לא. אין מכירת עסקאות, אין המלצה על מוצר פיננסי ואין ייעוץ השקעות אישי. אנחנו לא מקבלים מכם רשימת משתתפים ולא מתקשרים לאף אחד.</p></details>
-      <details><summary>כבר עשינו הרצאה פיננסית. מה שונה כאן?</summary><p class="a">רוב ההרצאות עוצרות בפנסיה ובחיסכון. כאן מדברים על השלב שאחרי: מה עושים עם הכסף שנחסך, איך בוחרים בין אפיקים ומה בודקים לפני השקעה. ואם תרצו לבדוק לפני, יש קטע מההרצאה, ואפשר לדבר עם יאיר לפני שקובעים.</p></details>
-      <details><summary>הזמן של העובדים יקר. כמה זה לוקח?</summary><p class="a">שעה, כולל שאלות. רוב החברות משלבות את זה בזמן שכבר קיים, כמו ארוחת צהריים או האפי האוור, כך שזה לא בא על חשבון העבודה.</p></details>
-      <details><summary>העובדים צריכים ידע קודם בהשקעות?</summary><p class="a">ממש לא. ההרצאה מתאימה גם למי שאין לו רקע פיננסי. מסבירים את המושגים בגובה העיניים, עם דוגמאות מהחיים.</p></details>
-      <details><summary>אפשר להתאים את ההרצאה לקהל שלנו?</summary><p class="a">בהחלט. לפני ההרצאה נבין מי העובדים, אילו נושאים מעניינים אותם ומה רמת הידע, ונתאים בהתאם.</p></details>
+      <details><summary>חייבים להמשיך לכל הסדרה?</summary><p class="a">לא. אין חבילות. אחרי כל הרצאה אתם מחליטים אם להמשיך לעוד אחת.</p></details>
+      <details><summary>האם ההרצאות כוללות מכירת השקעות?</summary><p class="a">לא. ההרצאות מתמקדות בהעשרה פיננסית ובהקניית ידע. אין בהן מכירת עסקאות, המלצה לרכוש מוצר פיננסי מסוים או ייעוץ השקעות אישי.</p></details>
+      <details><summary>העובדים צריכים ידע קודם בהשקעות?</summary><p class="a">ממש לא. ההרצאות מתאימות גם לעובדים בלי רקע פיננסי. המושגים מוסברים בגובה העיניים, עם דוגמאות שכולם מתחברים אליהן.</p></details>
+      <details><summary>אפשר להתאים את ההרצאה לקהל שלנו?</summary><p class="a">בהחלט. לפני ההרצאה יאיר מבין מי העובדים, אילו נושאים מעניינים אותם ומה רמת הידע שלהם, ומתאים את ההרצאה.</p></details>
+      <details><summary>הזמן של העובדים יקר. כמה זה לוקח?</summary><p class="a">כשעה, כולל שאלות. רוב החברות משלבות את זה בזמן שכבר קיים, כמו ארוחת צהריים, האפי האוור או פורום מנהלים.</p></details>
+      <details><summary>איך מתחילים?</summary><p class="a">עונים על שלוש שאלות קצרות בראש העמוד ומשאירים מספר. יאיר חוזר אליכם לתאם.</p></details>
     </div>
   </div>
 </section>
 
-<section class="book" id="book">
-  <div class="wrap grid">
-    <div>
-      <span class="eyebrow" style="color:var(--gold)">בואו נקבע</span>
-      <h2>תנו לעובדים שלכם ידע ששווה לקחת הביתה.</h2>
-      <p class="sub">בחרו מועד שנוח לכם. יאיר יחזור אליכם תוך שעה כדי לאשר ולהתאים את ההרצאה לקהל.</p>
-      <div class="alt">
-        <span>מעדיפים לדבר? <a href="tel:0526461121">052-646-1121</a></span>
-        <span>או בוואטסאפ: <a href="https://wa.me/972526461121" target="_blank" rel="noopener">שליחת הודעה</a></span>
-      </div>
-      <ul class="book-assure">
-        <li>ההרצאה הראשונה ללא עלות</li>
-        <li>בלי מכירה ובלי רשימת משתתפים</li>
-        <li>אחרי ההרצאה, אתם מחליטים אם להמשיך</li>
-      </ul>
-    </div>
-    <div class="panel" id="panel">
-      <form id="bookForm" novalidate>
-        <div style="display:grid;gap:18px">
-          <div class="who-calls"><img src="assets/yair-face.jpg" alt=""><span><b>יאיר יחזור אליכם תוך שעה</b><small>לאישור המועד ולהתאמת ההרצאה לקהל</small></span></div>
-          <h3>מועדים פנויים בשבועיים הקרובים</h3>
-          <div class="slots needs" role="group" aria-label="מועדים">
-            <button type="button" class="slot" aria-pressed="false"><b>יום ג׳ · 12:30</b><small>ארוחת צהריים</small></button>
-            <button type="button" class="slot" aria-pressed="false"><b>יום ה׳ · 17:00</b><small>האפי האוור</small></button>
-            <button type="button" class="slot" aria-pressed="false"><b>יום ג׳ הבא · 12:30</b><small>ארוחת צהריים</small></button>
-            <button type="button" class="slot" aria-pressed="false"><b>יום ה׳ הבא · 17:00</b><small>האפי האוור</small></button>
-          </div>
-          <span class="note">דוגמה: נחבר ליומן של יאיר עם שני חלונות קבועים בשבוע</span>
-          <div class="fields">
-            <label>שם מלא<input id="f-name" name="name" autocomplete="name" required></label>
-            <label>חברה<input id="f-company" name="company" autocomplete="organization" required></label>
-            <label>טלפון<input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-            <label>כמה עובדים צפויים?<select id="f-size" name="size"><option>עד 20</option><option>20–50</option><option>50–100</option><option>מעל 100</option></select></label>
-          </div>
-          <button class="btn btn-navy" type="submit">שריון המועד</button>
-          <p class="fine">בלי עלות ובלי התחייבות. הפרטים משמשים רק לתיאום ההרצאה.</p>
-        </div>
-      </form>
-      <div class="done" role="status"><b>קיבלנו, תודה.</b><p>יאיר יחזור אליכם תוך שעה לאישור המועד.</p></div>
-    </div>
+<section class="close">
+  <div class="wrap">
+    <h2>תנו לעובדים שלכם <span class="pk">ידע ששווה לקחת הביתה.</span></h2>
+    <p class="close-sub">שלוש שאלות קצרות, ויאיר חוזר אליכם לתאם.</p>
+    <a class="btn btn-gold" href="#ask" data-to-quiz>לתאם הרצאה</a>
   </div>
 </section>
-
 </main>
 
-<footer>
-  <div class="wrap"><span>אלפא קפיטל · הרצאות פיננסיות לחברות וארגונים</span><span>ההרצאות אינן מהוות ייעוץ השקעות.</span></div>
-</footer>
-
-<a class="fab" href="#book" aria-label="בחירת מועד להרצאה">בחירת <br>מועד</a>
-
+<footer><div class="wrap"><span>אלפא קפיטל · הרצאות פיננסיות לחברות וארגונים</span><span>ההרצאות אינן מהוות ייעוץ השקעות.</span></div></footer>
 <script>
 (function () {
-  var body = document.body, t = document.getElementById('toggleNotes');
-  if (/notes/.test(location.search + location.hash)) body.classList.add('show-notes');
-  t.addEventListener('click', function () {
-    var on = body.classList.toggle('show-notes');
-    t.textContent = on ? 'הסתר הערות' : 'הצג הערות';
-  });
-
-  var slots = ['יום ג׳ · 12:30 · ארוחת צהריים', 'יום ה׳ · 17:00 · האפי האוור', 'יום ג׳ הבא · 12:30 · פורום מנהלים', 'יום ה׳ הבא · 17:00 · האפי האוור'];
-  var el = document.getElementById('slotText'), i = 0;
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    setInterval(function () {
-      el.classList.add('fade');
-      setTimeout(function () { i = (i + 1) % slots.length; el.textContent = slots[i]; el.classList.remove('fade'); }, 350);
-    }, 2800);
-  }
-
-  var btns = document.querySelectorAll('.slot');
-  btns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      btns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-      b.setAttribute('aria-pressed', 'true');
-    });
-  });
-
-  var fab = document.querySelector('.fab'), heroIn = true, bookIn = false;
-  function fabState() { fab.classList.toggle('on', !heroIn && !bookIn); }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) { heroIn = e[0].isIntersecting; fabState(); }).observe(document.querySelector('.hero'));
-    new IntersectionObserver(function (e) { bookIn = e[0].isIntersecting; fabState(); }).observe(document.getElementById('book'));
-  } else { fab.classList.add('on'); }
-
-  document.querySelector('.player button').addEventListener('click', function () { location.hash = 'book'; });
-
-  document.getElementById('bookForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    document.getElementById('panel').classList.add('sent');
-  });
+  var v = document.querySelector('.hero video[data-loop]');
+  if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  v.src = matchMedia('(max-width: 760px)').matches ? v.dataset.tall : v.dataset.wide;
+  v.play && v.play().catch(function () {});
 })();
 </script>
+<script src="js/quiz.js"></script>
 </body>
 </html>

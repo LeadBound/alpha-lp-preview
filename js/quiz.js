@@ -35,8 +35,6 @@
       r.innerHTML = '<dt>' + q.label + '</dt><dd>—</dd>';
       rows.appendChild(r);
     });
-    var price = el('div', 'lbq-tk-row is-set'); price.innerHTML = '<dt>עלות</dt><dd>ללא</dd>';
-    rows.appendChild(price);
     ticket.appendChild(rows);
 
     var stage = el('div', 'lbq-stage');
@@ -69,7 +67,7 @@
       '<label class="lbq-field"><span>טלפון</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="050-000-0000" required></label>' +
       '<p class="lbq-err" role="alert" hidden></p>' +
       '<button class="lbq-send" type="submit">שלחו, ויאיר יחזור לתאם</button>' +
-      '<p class="lbq-fine">בלי עלות ובלי התחייבות. המספר משמש רק לתיאום ההרצאה.</p>';
+      '<p class="lbq-fine">המספר משמש רק לתיאום ההרצאה.</p>';
     var back2 = el('button', 'lbq-back', 'חזרה'); back2.type = 'button'; back2.addEventListener('click', function () { show(QUESTIONS.length - 1); });
     last.appendChild(back2);
     last.id = 'lbq-contact-' + Math.random().toString(36).slice(2, 7);
