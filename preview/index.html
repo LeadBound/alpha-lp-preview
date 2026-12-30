@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="he" dir="rtl" data-page="root" data-sample="2026-12-30">
+<html lang="he" dir="rtl" data-page="root" data-sample="2026-12-30-v2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -193,30 +193,30 @@ footer .wrap { display: grid; gap: 6px; }
   .stick.on { transform: none; }
   footer { padding-bottom: 100px; }
 }
-/* sample 30.12: review strip, the story timeline, lesson slots */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .stick, .btn, .lbq .lbq-opt { transition: none; } }
+
+/* preview v2: one lecture, 7 lessons; shorter */
 .draft { position: relative; z-index: 20; background: var(--gold); color: var(--night); font: 700 14px/1.4 var(--font); text-align: center; padding: 9px 16px; }
 .chk { font-size: .62em; vertical-align: super; margin-inline-start: 4px; cursor: help; }
 .hero h1 .sub-h { display: block; font-size: clamp(20px, 1.9vw, 27px); font-weight: 700; color: var(--gold); margin-top: 14px; line-height: 1.35; }
-.story { background: var(--night); }
-.story .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-.tl { list-style: none; margin: 0; padding: 0; border-right: 2px solid rgba(210,171,85,.45); }
-.tl li { position: relative; padding: 0 28px 30px 0; }
-.tl li::before { content: ""; position: absolute; right: -8px; top: 7px; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px var(--night); }
-.tl .when { font: 800 15px/1.3 var(--font); color: var(--gold); letter-spacing: .02em; }
-.tl p { color: var(--soft); font-size: 18px; margin-top: 6px; }
-.tl li:last-child p { color: var(--ink); font-weight: 700; }
-.story blockquote { margin: 28px 0 0; font: 700 21px/1.55 var(--font); color: var(--gold-2); border-right: 3px solid var(--gold); padding-right: 18px; }
-.story blockquote cite { display: block; margin-top: 10px; font: 500 14.5px var(--font); color: var(--muted); font-style: normal; }
-.parts li.slot { border-style: dashed; border-color: rgba(210,171,85,.5); background: transparent; }
-.parts li.slot h3 { color: var(--muted); }
-.parts .rule { margin-top: 10px; font-weight: 700; color: var(--gold-2); font-size: 18px; }
-@media (max-width: 900px) { .story .grid { grid-template-columns: 1fr; gap: 36px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .stick, .btn, .lbq .lbq-opt { transition: none; } }
+.lessons { background: var(--navy); }
+.lessons ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.lessons li { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 14px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 16px; background: rgba(12,26,43,.45); }
+.lessons .n { font: 900 26px/1 var(--font); color: var(--gold); padding-top: 3px; }
+.lessons h3 { font-size: 20px; }
+.lessons .rule { margin-top: 6px; color: var(--gold-2); font-weight: 500; font-size: 16.5px; }
+.lessons li.slot { border-style: dashed; border-color: rgba(210,171,85,.5); background: transparent; }
+.lessons li.slot h3 { color: var(--muted); }
+.lessons .end { margin-top: 22px; }
+.tl { list-style: none; margin: 6px 0 0; padding: 0; border-right: 2px solid rgba(210,171,85,.45); }
+.tl li { position: relative; padding: 0 24px 18px 0; color: var(--soft); }
+.tl li::before { content: ""; position: absolute; right: -8px; top: 8px; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px var(--navy); }
+.tl b { color: var(--gold); margin-left: 6px; }
+@media (max-width: 760px) { .lessons ol { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-
-<div class="draft">טיוטה לאישור · 30.12.2026 · כל ⚠️ בדף הוא נקודה שמחכה לאישור שלכם</div>
+<div class="draft">טיוטה לאישור · כל ⚠️ בדף מחכה לאישור שלכם</div>
 
 <header class="site">
   <div class="wrap">
@@ -233,10 +233,9 @@ footer .wrap { display: grid; gap: 6px; }
     <div>
       <span class="eyebrow">הרצאה לעובדים | יאיר קוליק, אלפא קפיטל</span>
       <h1>תשואה של החיים <span class="sub-h">7 שיעורים על כסף, שהפכו אותי ממורדם ומונשם למנהל השקעות של 53 מיליון ₪<span class="chk" title="ממתין לאישור שלכם">⚠️</span></span></h1>
-      <p class="lead">ב־4 בפברואר 2026 יאיר יצא לריצת בוקר, וקורקינט פגע בו במהירות של <span style="white-space:nowrap" dir="ltr">60-70</span> קמ״ש. שישה שברים בגולגולת, מורדם ומונשם. הרופאים אמרו להורים שלו שהבן שלהם לא יחזור.</p>
-      <p class="bold">הוא חזר. ומה שלמד בדרך על החלטות, על אנשים ועל כסף, הפך להרצאה של שעה לעובדים שלכם.</p>
-      <p class="topics">התאונה היא נקודת הפתיחה. ההרצאה עצמה עוסקת בכסף: השקעות, תכנון פיננסי ובניית הון, דרך 7 שיעורים מהחיים.</p>
-      <div class="meta"><span>60 דקות</span><span>אצלכם במשרד</span><span>מותאם לקהל שלכם</span></div>
+      <p class="lead">ב־4 בפברואר 2026 קורקינט פגע ביאיר בזמן ריצת בוקר. שישה שברים בגולגולת, מורדם ומונשם. הרופאים אמרו להורים שלו שהוא לא יחזור.</p>
+      <p class="bold">הוא חזר, ומה שלמד בדרך הפך להרצאה אחת על כסף, לעובדים שלכם.</p>
+      <div class="meta"><span>הרצאה אחת, 60 דקות</span><span>אצלכם במשרד</span><span>בלי מכירה של השקעות</span></div>
     </div>
     <div class="quizcard" id="ask">
       <h2>בואו נתאם הרצאה לעובדים שלכם</h2>
@@ -246,49 +245,32 @@ footer .wrap { display: grid; gap: 6px; }
   </div>
 </section>
 
-<section class="story">
-  <div class="wrap grid">
-    <div class="sec-head" style="margin-bottom:0">
-      <span class="eyebrow">4 בפברואר, 6:30 בבוקר</span>
-      <h2>מה קורה כשצריך לבנות הכול מחדש? <span class="two">גם את החיים, גם את הכסף.</span></h2>
-      <p>יאיר מספר את הסיפור בעצמו, בלי ייפוי. ומכל שלב בדרך הוא לוקח שיעור אחד, ומחבר אותו להחלטות שכל עובד מקבל על הכסף שלו.</p>
-      <blockquote>על דבר אחד אני לא מתחרט: שלא נתתי לבושה להחליט בשבילי איך אני חי.<cite>יאיר קוליק, מתוך הסדרה ״לחזור לחיים״</cite></blockquote>
-    </div>
-    <ol class="tl">
-      <li><span class="when">4 בפברואר</span><p>יצא לרוץ, וקורקינט פגע בו. שישה שברים בגולגולת, מורדם ומונשם.</p></li>
-      <li><span class="when">שבועיים אחרי</span><p>בבית לוינשטיין, צריך עזרה אפילו כדי להתקלח, וכבר יושב מול מחשב ומנסה לעבוד.</p></li>
-      <li><span class="when">שלושה חודשים</span><p>בלי חצי גולגולת, מול מצלמה. מצלם סרטונים, מריץ פרסומות וממשיך לעבוד.</p></li>
-      <li><span class="when">היום</span><p>מנהל השקעות בהיקף של 53 מיליון ₪<span class="chk" title="ממתין לאישור שלכם">⚠️</span> ומביא את מה שלמד לעובדים בחברות.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="hour">
+<section class="lessons">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">שעה אחת. 7 שיעורים.</span>
-      <h2>7 שיעורים על כסף. <span class="two">כל אחד מהם נלמד בדרך הקשה.</span></h2>
+      <span class="eyebrow">מה יש בשעה הזאת</span>
+      <h2>הרצאה אחת. <span class="two">7 שיעורים על כסף.</span></h2>
+      <p>כל שיעור מתחיל ברגע אחד מהדרך של יאיר, ונגמר בהחלטה שכל עובד מקבל על הכסף שלו.</p>
     </div>
-    <ol class="parts">
-      <li><span class="n">01</span><div><h3>מה שנכון למישהו אחר לא בהכרח נכון לכם</h3><p class="d">שבועיים אחרי התאונה הוא כבר ישב מול מחשב, והפסיכולוגית שלו אמרה לו שהוא מכחיש. מה שהוא שאל אותה, ומה שהיא ענתה, נכון גם בהשקעות.</p><p class="rule">זה שמישהו אומר שמשהו נכון לכם, לא הופך אותו לנכון לכם.</p></div></li>
-      <li><span class="n">02</span><div><h3>לא לתת לבושה להחליט</h3><p class="d">שלושה חודשים בלי חצי גולגולת, ובכל זאת מול מצלמה. על כסף רוב האנשים שותקים מאותה סיבה, וטעויות שלא מדברים עליהן חוזרות על עצמן.</p><p class="rule">החלטה שמתקבלת מבושה היא כמעט תמיד החלטה גרועה.<span class="chk" title="ממתין לאישור שלכם">⚠️</span></p></div></li>
-      <li><span class="n">03</span><div><h3>קודם בודקים מי יושב בצד שלכם של השולחן</h3><p class="d">בבית לוינשטיין יאיר למד להבחין בין מי שבאמת רוצה לעזור לבין מי שמחכה שתלכו. ההבחנה הזאת שווה הרבה כסף כשבוחרים יועץ, מוצר או עסקה.</p><p class="rule">לפני שבודקים איפה להשקיע, בודקים מי יושב בצד שלכם של השולחן.</p></div></li>
-      <li class="slot"><span class="n">04</span><div><h3>שיעור 4<span class="chk" title="ממתין לאישור שלכם">⚠️</span></h3><p class="d">ממתין לנוסח שלכם: כותרת השיעור, ומשפט אחד על מה שהעובדים לוקחים ממנו.</p></div></li>
-      <li class="slot"><span class="n">05</span><div><h3>שיעור 5<span class="chk" title="ממתין לאישור שלכם">⚠️</span></h3><p class="d">ממתין לנוסח שלכם: כותרת השיעור, ומשפט אחד על מה שהעובדים לוקחים ממנו.</p></div></li>
-      <li class="slot"><span class="n">06</span><div><h3>שיעור 6<span class="chk" title="ממתין לאישור שלכם">⚠️</span></h3><p class="d">ממתין לנוסח שלכם: כותרת השיעור, ומשפט אחד על מה שהעובדים לוקחים ממנו.</p></div></li>
-      <li class="slot"><span class="n">07</span><div><h3>שיעור 7<span class="chk" title="ממתין לאישור שלכם">⚠️</span></h3><p class="d">ממתין לנוסח שלכם: כותרת השיעור, ומשפט אחד על מה שהעובדים לוקחים ממנו.</p></div></li>
+    <ol>
+      <li><span class="n">01</span><div><h3>מה שנכון למישהו אחר לא בהכרח נכון לכם</h3><p class="rule">זה שמישהו אומר שמשהו נכון לכם, לא הופך אותו לנכון לכם. גם בהשקעות.</p></div></li>
+      <li><span class="n">02</span><div><h3>לא לתת לבושה להחליט</h3><p class="rule">החלטה שמתקבלת מבושה היא כמעט תמיד החלטה גרועה.<span class="chk" title="ממתין לאישור שלכם">⚠️</span></p></div></li>
+      <li><span class="n">03</span><div><h3>קודם בודקים מי יושב בצד שלכם של השולחן</h3><p class="rule">לפני שבודקים איפה להשקיע, בודקים מי יושב בצד שלכם של השולחן.</p></div></li>
+      <li class="slot"><span class="n">04</span><div><h3>שיעור 4<span class="chk" title="ממתין לאישור שלכם">⚠️</span></h3><p class="rule">ממתין לנוסח שלכם: כותרת ומשפט אחד.</p></div></li>
+      <li class="slot"><span class="n">05</span><div><h3>שיעור 5<span class="chk" title="ממתין לאישור שלכם">⚠️</span></h3><p class="rule">ממתין לנוסח שלכם: כותרת ומשפט אחד.</p></div></li>
+      <li class="slot"><span class="n">06</span><div><h3>שיעור 6<span class="chk" title="ממתין לאישור שלכם">⚠️</span></h3><p class="rule">ממתין לנוסח שלכם: כותרת ומשפט אחד.</p></div></li>
+      <li class="slot"><span class="n">07</span><div><h3>שיעור 7<span class="chk" title="ממתין לאישור שלכם">⚠️</span></h3><p class="rule">ממתין לנוסח שלכם: כותרת ומשפט אחד.</p></div></li>
     </ol>
+    <p class="punch end">ובסוף השעה בונים יחד עם הקהל תיק השקעות לדוגמה: כמה להשאיר נזיל, כמה להשקיע, ובאילו אפיקים.</p>
   </div>
 </section>
 
 <section class="live" id="reel">
   <div class="wrap grid">
     <div class="txt">
-      <span class="eyebrow">לא עוד הרצאה שבה יושבים ומקשיבים.</span>
+      <span class="eyebrow">ככה זה נראה באולם</span>
       <h2>הרצאה שלא רק מקשיבים לה. לוקחים בה חלק.</h2>
-      <p class="q">מי עשה יותר תשואה: שוק ההון או הנדל״ן? איזו השקעה באמת נזילה? ואיך הייתם מחלקים מיליון שקל בין השקעות שונות?</p>
-      <p class="body">בהרצאה העובדים לא רק מקשיבים. הם משתתפים, מצביעים, שואלים שאלות, בוחנים אפשרויות ומגלים איך מקבלים החלטות פיננסיות בצורה מושכלת.</p>
-      <p class="punch">ובסוף השעה בונים יחד עם הקהל תיק השקעות לדוגמה: כמה להשאיר נזיל, כמה להשקיע, ובאילו אפיקים.</p>
+      <p class="body">העובדים מצביעים, שואלים ומחליטים יחד עם יאיר. מי עשה יותר תשואה, שוק ההון או הנדל״ן? ואיך הייתם מחלקים מיליון שקל?</p>
     </div>
     <div class="reelbox">
       <div class="reel" data-reel>
@@ -303,63 +285,20 @@ footer .wrap { display: grid; gap: 6px; }
   </div>
 </section>
 
-<section class="take">
-  <div class="wrap grid">
-    <div class="sec-head" style="margin-bottom:0">
-      <span class="eyebrow">בלי עודף תאוריה. בלי מכירת השקעות.</span>
-      <h2>ידע שאפשר לקחת הביתה.</h2>
-      <p>בסיום ההרצאה העובדים יבינו טוב יותר:</p>
-    </div>
-    <div>
-      <ul>
-        <li>מה קורה בשווקים ואיך זה משפיע על ההחלטות הפיננסיות שלהם.</li>
-        <li>אילו אפיקי השקעה וכלים פיננסיים עומדים לרשותם.</li>
-        <li>איך בוחנים נזילות, מיסוי, תשואה וסיכון.</li>
-        <li>למה תוכנית השקעות חשובה יותר מהזדמנות השקעה בודדת.</li>
-        <li>איך מחברים בין הכנסה, חסכונות, השקעות ומטרות כלכליות.</li>
-      </ul>
-      <p class="punch">והכי חשוב: איך מתחילים לחשוב על הכסף שלהם בצורה מסודרת יותר.</p>
-    </div>
-  </div>
-</section>
-
 <section class="yair">
   <div class="wrap grid">
     <figure><img src="../assets/yair-podium.jpg" alt="יאיר קוליק"></figure>
     <div class="txt">
-      <span class="eyebrow">מי עומד מאחורי ההרצאה?</span>
+      <span class="eyebrow">מי מעביר את ההרצאה</span>
       <h2>נעים מאוד, יאיר קוליק.</h2>
       <p class="role">מייסד אלפא קפיטל | מ״פ לשעבר | מנהל השקעות בהיקף של 53 מיליון ₪<span class="chk" title="ממתין לאישור שלכם">⚠️</span></p>
-      <p>יאיר התחיל את הדרך הכלכלית שלו במהלך שירות הקבע, כשחסך את ההון הראשון שלו ונכנס לעסקת נדל״ן שהסתיימה בהפסד של עשרות אלפי שקלים.</p>
-      <p>החוויה הזאת הובילה אותו להבין משהו שליווה אותו בהמשך הדרך: <b>הבעיה היא לא תמיד ההשקעה שבחרנו, אלא הדרך שבה קיבלנו את ההחלטה.</b></p>
-      <p>לאחר שירותו הצבאי נכנס לעולם השקעות הנדל״ן, עסק בשיווק ובמכירות בחברות בתחום, ובהמשך הקים את אלפא קפיטל, המתמחה בליווי משקיעים ובבניית אסטרטגיות השקעה.</p>
-      <p>ב־2026, אחרי התאונה, הוא בנה את החיים שלו מחדש, ותוך כדי המשיך לנהל את הכסף של המשקיעים שלו. היום הוא מביא את מה שלמד משתי הפעמים שבהן התחיל מחדש לחברות וארגונים, בדרך פשוטה, ישירה ומלאה בדוגמאות מהחיים.</p>
-      <blockquote>בלי הבטחות להתעשרות מהירה. בלי מכירת עסקאות בהרצאה. עם הרבה ערך, הומור וחשיבה פיננסית.</blockquote>
-    </div>
-  </div>
-</section>
-
-<section class="why">
-  <div class="wrap grid">
-    <div class="sec-head" style="margin-bottom:0">
-      <span class="eyebrow">למה להביא את ההרצאה לארגון שלכם?</span>
-      <h2>העובדים שלכם מקבלים החלטות על מאות אלפי שקלים. <span class="two">כמה מהם באמת יודעים מה הם עושים?</span></h2>
-      <p>הרצאה שמחברת בין העשרה מקצועית לחוויה משותפת, נותנת לעובדים כלים שימושיים ומעודדת שיח פתוח על נושא שמעסיק כמעט את כולנו: כסף.</p>
-    </div>
-    <div>
-      <div class="gets">
-        <h3>מה מקבלים?</h3>
-        <ul>
-          <li>הרצאה פרונטלית אצלכם במשרד.</li>
-          <li>תוכן מותאם לאופי העובדים ולרמת הידע שלהם.</li>
-          <li>אקטואליה כלכלית עם דוגמאות עדכניות.</li>
-          <li>שאלות, הצבעות ושיתוף פעיל של הקהל.</li>
-          <li>היכרות מעשית עם עולם ההשקעות.</li>
-          <li>זמן לשאלות ותשובות.</li>
-        </ul>
-      </div>
-      <p class="note">בלי צורך בידע קודם. בלי מכירת מוצרים או השקעות במהלך ההרצאה.</p>
-      <a class="btn" href="#ask2" data-to-quiz>בואו נתאם הרצאה לעובדים שלכם</a>
+      <ol class="tl">
+        <li><b>4 בפברואר</b>יצא לרוץ, וקורקינט פגע בו. שישה שברים בגולגולת, מורדם ומונשם.</li>
+        <li><b>שבועיים אחרי</b>בבית לוינשטיין, צריך עזרה אפילו כדי להתקלח, וכבר מול מחשב, מנסה לעבוד.</li>
+        <li><b>שלושה חודשים</b>בלי חצי גולגולת, מול מצלמה. ממשיך לעבוד.</li>
+        <li><b>היום</b>מביא את מה שלמד לעובדים בחברות.</li>
+      </ol>
+      <blockquote>על דבר אחד אני לא מתחרט: שלא נתתי לבושה להחליט בשבילי איך אני חי.</blockquote>
     </div>
   </div>
 </section>
@@ -368,13 +307,10 @@ footer .wrap { display: grid; gap: 6px; }
   <div class="wrap">
     <div class="sec-head"><h2>שאלות נפוצות</h2></div>
     <div class="faq">
-      <details><summary>האם ההרצאה כוללת מכירת השקעות?</summary><p class="a">לא. מטרת ההרצאה היא להעניק לעובדים ידע וכלים לחשיבה פיננסית ולקבלת החלטות. לא משווקים במהלכה עסקאות או מוצרי השקעה.</p></details>
-      <details><summary>האם העובדים צריכים ידע קודם בהשקעות?</summary><p class="a">ממש לא. ההרצאה בנויה כך שגם מי שמעולם לא השקיע יוכל להבין, להשתתף וללמוד, ובמקביל גם עובדים שכבר משקיעים יקבלו זוויות חדשות וכלים נוספים.</p></details>
-      <details open><summary>כבר הייתה אצלנו הרצאה על כסף. מה שונה כאן?</summary><p class="a">הסיפור. רוב ההרצאות על כסף מתחילות במושגים. ההרצאה הזאת מתחילה בבוקר אחד שבו הכול נעצר, ומשם עוברת לשאלות שכל עובד שואל את עצמו: על מי סומכים, איך מקבלים החלטה, ומה עושים עם הכסף. ועדיין יש אקטואליה, שאלות לקהל ובניית תיק לדוגמה ביחד.</p></details>
-      <details><summary>ההרצאה כבדה? יש בה תיאורים קשים?</summary><p class="a">התאונה היא נקודת הפתיחה, ולא עיקר ההרצאה. רוב השעה עוסקת בכסף, עם הומור והרבה שאלות מהקהל.<span class="chk" title="ממתין לאישור שלכם">⚠️</span></p></details>
-      <details><summary>האם ההרצאה מתאימה לחברות הייטק?</summary><p class="a">בהחלט. ניתן לשלב בה דוגמאות מעולם ההייטק, כמו RSU, מענקים, קרנות השתלמות והחלטות פיננסיות של עובדים בעלי הכנסה גבוהה.</p></details>
-      <details><summary>כמה זמן נמשכת ההרצאה?</summary><p class="a">60 דקות, כולל זמן לשאלות. ניתן להתאים את הפורמט לצורכי הארגון.</p></details>
-      <details><summary>איך מתחילים?</summary><p class="a">עונים על שלוש שאלות קצרות, משאירים מספר טלפון ויאיר חוזר לתאם את ההרצאה ולהתאים את התוכן לקהל שלכם.</p></details>
+      <details open><summary>כבר הייתה אצלנו הרצאה על כסף. מה שונה כאן?</summary><p class="a">הסיפור. ההרצאה מתחילה בבוקר אחד שבו הכול נעצר, ומשם עוברת להחלטות שכל עובד מקבל על הכסף שלו: על מי סומכים, איך מחליטים, ומה עושים עם מה שנחסך.</p></details>
+      <details><summary>ההרצאה כבדה?</summary><p class="a">לא. התאונה היא נקודת הפתיחה. רוב השעה עוסקת בכסף, עם הומור והרבה שאלות מהקהל.<span class="chk" title="ממתין לאישור שלכם">⚠️</span></p></details>
+      <details><summary>יש בהרצאה מכירה של השקעות?</summary><p class="a">לא. לא משווקים בהרצאה עסקאות או מוצרי השקעה.</p></details>
+      <details><summary>העובדים צריכים ידע קודם?</summary><p class="a">לא. ההרצאה מתאימה גם למי שמעולם לא השקיע, וגם מי שכבר משקיע ייקח ממנה משהו. אפשר לשלב דוגמאות מההייטק, כמו RSU וקרנות השתלמות.</p></details>
     </div>
   </div>
 </section>
@@ -383,7 +319,7 @@ footer .wrap { display: grid; gap: 6px; }
   <div class="wrap">
     <div>
       <h2>תשואה של החיים. <span class="two">בואו נביא את הסיפור הזה לעובדים שלכם.</span></h2>
-      <p class="close-sub">הרצאה פיננסית שנותנת ידע אמיתי, יוצרת שיח במשרד והופכת את עולם ההשקעות למעניין, ברור ונגיש.</p>
+      <p class="close-sub">הרצאה אחת, 60 דקות, אצלכם במשרד.</p>
       <p class="sig">יאיר קוליק | אלפא קפיטל</p>
     </div>
     <div class="quizcard" id="ask2">
